@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import WebKit
 
 final class StudyController: CAPBridgeViewController {
     override func capacitorDidLoad() { bridge?.registerPluginInstance(FreezlitPlugin()) }
@@ -21,7 +22,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         guard let controller = window?.rootViewController as? StudyController, let webView = controller.webView else { return }
         var task = UIBackgroundTaskIdentifier.invalid
         task = application.beginBackgroundTask { if task != .invalid { application.endBackgroundTask(task); task = .invalid } }
-        webView.callAsyncJavaScript("return await window.freezlitFlushPendingWork?.();", arguments: [:], in: nil, contentWorld: .page) { _ in
+        Task { @MainActor in
+            _ = try? await webView.callAsyncJavaScript("return await window.freezlitFlushPendingWork?.();", arguments: [:], in: nil, contentWorld: .page)
             if task != .invalid { application.endBackgroundTask(task); task = .invalid }
         }
     }

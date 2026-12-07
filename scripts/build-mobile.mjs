@@ -9,6 +9,7 @@ await mkdir(target,{recursive:true});
 await build({entryPoints:[path.join(root,'web','mobile-entry.js')],outfile:path.join(target,'app-mobile.js'),bundle:true,format:'iife',target:['safari15','chrome90'],legalComments:'eof'});
 for(const file of ['style.css','icon.svg'])await copyFile(path.join(root,'web',file),path.join(target,file));
 await copyFile(path.join(root,'LICENSE'),path.join(target,'LICENSE.txt'));
+await copyFile(path.join(root,'node_modules','@capacitor','core','LICENSE'),path.join(target,'Capacitor-LICENSE.txt'));
 let html=await readFile(path.join(root,'web','index.html'),'utf8');
 html=html.replace('width=device-width,initial-scale=1','width=device-width,initial-scale=1,viewport-fit=cover');
 html=html.replace('<script type="module" src="app.js"></script>','<script defer src="app-mobile.js"></script>');

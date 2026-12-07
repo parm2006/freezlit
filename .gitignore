@@ -35,6 +35,7 @@ mobile/android/capacitor-cordova-android-plugins/
 *.keystore
 *.jks
 *.mobileprovision
+/.private/
 mobile/android/app/src/main/res/drawable*/splash.png
 mobile/android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
 mobile/android/app/src/main/res/drawable/ic_launcher_background.xml

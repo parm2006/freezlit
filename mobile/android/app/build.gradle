@@ -16,8 +16,19 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (System.getenv('FREEZLIT_ANDROID_KEYSTORE')) {
+                storeFile file(System.getenv('FREEZLIT_ANDROID_KEYSTORE'))
+                storePassword System.getenv('FREEZLIT_ANDROID_KEYSTORE_PASSWORD')
+                keyAlias 'freezlit'
+                keyPassword System.getenv('FREEZLIT_ANDROID_KEYSTORE_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv('FREEZLIT_ANDROID_KEYSTORE')) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

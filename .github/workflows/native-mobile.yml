@@ -34,7 +34,7 @@ jobs:
       - run: npm test
       - run: npm run sync:android
       - run: chmod +x mobile/android/gradlew
-      - run: ./gradlew assembleDebug assembleAndroidTest
+      - run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
         working-directory: mobile/android
       - name: Enable hardware acceleration
         run: sudo chmod 666 /dev/kvm
@@ -49,13 +49,26 @@ jobs:
           script: |
             adb shell svc wifi disable
             adb shell svc data disable
-            cd mobile/android && ./gradlew connectedDebugAndroidTest
+            cd mobile/android && ./gradlew :app:connectedDebugAndroidTest
+      - name: Build the signed Android release
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.FREEZLIT_ANDROID_KEYSTORE_BASE64 }}
+          FREEZLIT_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.FREEZLIT_ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            umask 077
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/freezlit-release.p12"
+            export FREEZLIT_ANDROID_KEYSTORE="$RUNNER_TEMP/freezlit-release.p12"
+            cd mobile/android
+            ./gradlew :app:assembleRelease
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: Freezlit-Android-Test
+          name: Freezlit-Android
           path: |
             mobile/android/app/build/outputs/apk/debug/*.apk
+            mobile/android/app/build/outputs/apk/release/*.apk
             mobile/android/app/build/reports/androidTests/
             mobile/android/app/build/outputs/androidTest-results/
   ios:
