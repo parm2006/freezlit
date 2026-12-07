@@ -27,6 +27,8 @@ targets:
     dependencies:
       - package: Capacitor
         product: Capacitor
+      - package: Capacitor
+        product: Cordova
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.parm2006.freezlit
