@@ -54,6 +54,12 @@ final class NativeSmokeRunner {
         _ = try await call("const field=document.querySelector(selector); if(!field) throw Error('Missing field: '+selector); field.value=value; field.dispatchEvent(new Event('input',{bubbles:true})); return true;", arguments: ["selector": selector, "value": value])
     }
 
+    private func flush() async throws {
+        guard (try await call("return await window.freezlitFlushPendingWork();")) as? Bool == true else {
+            throw SmokeFailure(label: "Native pending changes could not be saved.")
+        }
+    }
+
     private func screenshot(_ name: String) async throws {
         let image: NSImage = try await withCheckedThrowingContinuation { continuation in
             controller.webView.takeSnapshot(with: nil) { image, error in
@@ -88,17 +94,28 @@ final class NativeSmokeRunner {
         _ = try await call("document.querySelector('#answer-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return true;")
         try await wait("document.querySelector('.feedback.failure') && document.querySelector('[data-action=\"accept-practice\"]')?.textContent==='I was correct'", "Wrong native Write answer did not offer correction.")
         try await click("[data-action='accept-practice']")
-        try await wait("document.querySelector('.feedback.success') && document.querySelector('.session-top')?.textContent.includes('1 correct')", "Native Write correction did not count as correct.")
+        try await wait("document.querySelector('#answer') && !document.querySelector('.feedback') && document.querySelector('.session-top')?.textContent.includes('1 correct')", "Native Write correction did not count as correct and advance.")
         try await wait("!document.querySelector('[data-action=\"accept-practice\"]')", "Native Write correction remained available twice.")
-        try await Task.sleep(nanoseconds: 350_000_000)
+        try await flush()
         let practiced = try await call("return (await window.webkit.messageHandlers.freezlit.postMessage({action:'load'})).library;") as? [String: Any]
         let practiceHistory = (practiced?["history"] as? [[String: Any]])?.filter { $0["source"] as? String == "write" }
         guard practiceHistory?.count == 1, practiceHistory?.first?["ok"] as? Bool == true else {
             throw SmokeFailure(label: "Native Write correction did not replace its original history result.")
         }
-        _ = try await call("document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'a',bubbles:true,cancelable:true}));return true;")
+        let nextAnswer = try await call("""
+            const snapshot=await window.webkit.messageHandlers.freezlit.postMessage({action:'load'});
+            const prompt=document.querySelector('.question-face').innerText;
+            const card=snapshot.library.decks[0].cards.find(card=>card.term===prompt);
+            if(!card)throw Error('The next native Write prompt is missing from the library.');
+            return card.definition;
+            """) as? String
+        guard let nextAnswer else { throw SmokeFailure(label: "The next native Write answer is not text.") }
+        try await value("#answer", nextAnswer)
+        _ = try await call("document.querySelector('#answer-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return true;")
+        try await wait("document.querySelector('.feedback.success') && document.querySelector('.session-top')?.textContent.includes('2 correct')", "The next native Write answer was not accepted.")
+        _ = try await call("document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'a',bubbles:true,cancelable:true}));return true;")
         try await wait("document.querySelector('#answer') && !document.querySelector('.feedback')", "A normal key did not advance the correct native Write answer.")
-        checks.append("Native Write correction; one corrected history entry and hit; normal key advances")
+        checks.append("Native Write correction; one corrected history entry and immediate advance; normal key advances a correct answer")
 
         // Use the actual editor and file-upload handler, with an isolated synthetic PNG.
         try await click("[data-action='edit-deck']")
@@ -137,7 +154,7 @@ final class NativeSmokeRunner {
             const first=document.querySelector('#test-form input[type=radio]');if(first){first.checked=true;first.dispatchEvent(new Event('change',{bubbles:true}));}
             return true;
             """)
-        try await Task.sleep(nanoseconds: 350_000_000)
+        try await flush()
         try await click("[data-mode='write']")
         try await click("[data-mode='test']")
         try await wait("document.querySelectorAll('.test-question').length===20", "The test was lost when switching native study tabs.")
@@ -154,7 +171,7 @@ final class NativeSmokeRunner {
             throw SmokeFailure(label: "Native test correction did not target the original wrong written answer.")
         }
         try await wait("document.querySelectorAll('.test-question')[\(correctedIndex)]?.classList.contains('test-correct')", "Native test correction did not update grading.")
-        try await Task.sleep(nanoseconds: 350_000_000)
+        try await flush()
         controller.webView.reload()
         try await wait("document.querySelector('.study-card')", "Native reload did not return to the default flashcard view.")
         try await click("[data-mode='test']")
