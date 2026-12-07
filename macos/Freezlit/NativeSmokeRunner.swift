@@ -34,7 +34,11 @@ final class NativeSmokeRunner {
     }
 
     private func call(_ body: String, arguments: [String: Any] = [:]) async throws -> Any {
-        try await controller.webView.callAsyncJavaScript(body, arguments: arguments, in: nil, contentWorld: .page) ?? NSNull()
+        do {
+            return try await controller.webView.callAsyncJavaScript(body, arguments: arguments, in: nil, contentWorld: .page) ?? NSNull()
+        } catch {
+            throw SmokeFailure(label: "JavaScript failed: \((error as NSError).userInfo) [script: \(body.prefix(240))]")
+        }
     }
 
     private func wait(_ condition: String, _ label: String, seconds: Double = 15) async throws {
@@ -102,6 +106,7 @@ final class NativeSmokeRunner {
         guard practiceHistory?.count == 1, practiceHistory?.first?["ok"] as? Bool == true else {
             throw SmokeFailure(label: "Native Write correction did not replace its original history result.")
         }
+        checks.append("Native Write correction; one corrected history entry and immediate advance")
         let nextAnswer = try await call("""
             const snapshot=await window.webkit.messageHandlers.freezlit.postMessage({action:'load'});
             const prompt=document.querySelector('.question-face').innerText;
@@ -115,7 +120,7 @@ final class NativeSmokeRunner {
         try await wait("document.querySelector('.feedback.success') && document.querySelector('.session-top')?.textContent.includes('2 correct')", "The next native Write answer was not accepted.")
         _ = try await call("document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'a',bubbles:true,cancelable:true}));return true;")
         try await wait("document.querySelector('#answer') && !document.querySelector('.feedback')", "A normal key did not advance the correct native Write answer.")
-        checks.append("Native Write correction; one corrected history entry and immediate advance; normal key advances a correct answer")
+        checks.append("Native correct Write answer; normal key advances")
 
         // Use the actual editor and file-upload handler, with an isolated synthetic PNG.
         try await click("[data-action='edit-deck']")
