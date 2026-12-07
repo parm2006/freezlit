@@ -24,8 +24,13 @@ installed apps. Keep exported backups. There is no automatic device sync.
 
 ## Android
 
+The first [Android preview](https://github.com/parm2006/freezlit/releases/tag/android-preview-1)
+provides a locally signed APK and SHA-256 checksum. It is an installed app,
+with all study files bundled and native private-file storage. Physical-device
+and native file-picker/speech checks remain necessary before a stable release.
+
 Requires Node.js 22+, JDK 21, and Android SDK 36 with build tools. Android 7+
-is the minimum. Build from the repository root:
+with an updated Android System WebView is the minimum. Build from the repository root:
 
 ```sh
 npm ci
@@ -45,11 +50,23 @@ Keep the same app ID and release signing identity so updates preserve data.
 storage and WebView bridge tests in an Android emulator with Wi-Fi and mobile
 data disabled. The tests exercise first boot from bundled files, card flips,
 image edits, saves, rejected writes, and activity recreation. Download the
-`Freezlit-Android-Test` artifact only after a successful run.
+`Freezlit-Android` artifact only after a successful run. CI also produces
+`app-release-unsigned.apk` for local signing.
+
+On this Windows development machine, release signing uses
+`scripts/sign-android.ps1`. Pass the unsigned APK, Google's `apksigner.jar`,
+and the installed JDK's `keytool.exe`. The script creates or reuses a local
+RSA key in ignored `.private/`, keeps its password encrypted with Windows
+DPAPI, verifies the signed APK, and writes SHA-256 checksums under
+`dist/mobile/`. No private signing credentials are uploaded to GitHub.
+Back up the key and its password securely; DPAPI recovery is tied to this
+Windows account. Publishing only the signed APK and checksum does not
+publish the private key. Subsequent releases must reuse that key and
+increment Android's `versionCode`.
 
 ## iPhone / iPad
 
-Requires a Mac with Xcode 26+, Node.js 22+, and XcodeGen. Capacitor is pinned
+Requires iOS 16+ on the device, and a Mac with Xcode 26+, Node.js 22+, and XcodeGen to build. Capacitor is pinned
 to 8.6.3 through Swift Package Manager.
 
 ```sh
@@ -62,6 +79,11 @@ open mobile/ios/Freezlit.xcodeproj
 Choose an iPhone simulator and run the Freezlit scheme. The project reuses
 the same native storage tests as the Mac edition and runs the shared native
 mobile smoke script inside WKWebView. CI also builds an unsigned device app.
+
+The [native workflow](https://github.com/parm2006/freezlit/actions/runs/47728420090)
+passed Android offline instrumentation tests, all nine iOS native/simulator
+tests, and the unsigned iPhone device build. These checks used an Android
+API 35 emulator and the hosted iPhone simulator, not physical phones.
 
 An unsigned app is not an installable public iPhone download. For a physical
 device, select the owner's Apple development team and configure signing.

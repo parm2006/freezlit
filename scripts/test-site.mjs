@@ -39,6 +39,7 @@ try{
  await page.getByRole('link',{name:'Mobile apps',exact:true}).click();
  assert.equal(new URL(page.url()).hash,'#mobile');
  assert.equal(await page.getByRole('heading',{name:'Installed apps for your phone.'}).isVisible(),true);
+ assert.equal(await page.getByRole('link',{name:'Download Android preview'}).getAttribute('href'),'https://github.com/parm2006/freezlit/releases/download/android-preview-1/Freezlit-Android.apk');
  assert.deepEqual(errors,[]);
  await context.close();
  console.log('PASS installer page: desktop/mobile layout, stable latest-release download, and native-mobile information.');

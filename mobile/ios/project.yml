@@ -2,7 +2,7 @@ name: Freezlit
 options:
   bundleIdPrefix: com.parm2006
   deploymentTarget:
-    iOS: '15.0'
+    iOS: '16.0'
 packages:
   Capacitor:
     url: https://github.com/ionic-team/capacitor-swift-pm.git

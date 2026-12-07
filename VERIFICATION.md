@@ -2,6 +2,15 @@
 
 # Verification — v1.1
 
+## Installed Android/iPhone apps — December 6, 2026
+
+- [Native mobile CI passed for `8654c74`](https://github.com/parm2006/freezlit/actions/runs/47728420090): Android app/release builds, two native instrumentation tests on API 35 with Wi-Fi and mobile data disabled, nine iOS tests including the shared native storage suite and a WKWebView bridge smoke test, and an unsigned iPhone device build.
+- The native smoke script verifies first launch from bundled files, native file saves without fetch, card flips, image/card edits, rejected stale/invalid writes without replacing the library, and native speech cancellation. Android activity recreation and iOS WebView reload recover the saved library. UI pixels, keyboard editing, document pickers, speech voices, and installation on physical devices still need real-device checks.
+- [Android preview 1](https://github.com/parm2006/freezlit/releases/tag/android-preview-1) contains a release APK signed locally with a persistent private key and verified using APK v2/v3 signing. SHA-256: `61306c00790ef5cb7435df036abd3532703dbef4f61eec26169e9e953cb1c083`. Manifest: `com.parm2006.freezlit`, version 1.5.5/code 1, minimum API 24, target API 36, release configuration without the debuggable flag.
+- Private Android signing credentials remain in ignored local storage; no private key/password was uploaded to GitHub. Automatic approval review rejected the proposed repository-secret upload, and local signing was used instead. Future APK updates must reuse this signing key and increment the version code.
+- The supported iOS minimum is set to 16 to cover the shared UI's modern JavaScript APIs; simulator testing does not verify every older OS/device. There is no signed public iPhone installer or store listing yet. An Apple distribution account/profile is still needed.
+- The download homepage now offers the Android APK and explains iPhone signing status. The old browser route remains only for existing library export/migration, not as the mobile installation path.
+
 ## macOS restoration and mobile web — December 6, 2026
 
 - Existing JavaScript checks and all 40 Python regression tests pass locally. The Python tests used an isolated environment under `build/qa-python` with the existing Pillow/Velopack dependencies.

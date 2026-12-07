@@ -20,7 +20,8 @@ After that, open **Update Freezlit**, download the available update, close the s
 
 - **Windows:** existing installer and desktop window.
 - **macOS:** native AppKit/WKWebView app for macOS 13+. [Native tests, the universal build, release-app smoke tests, and ZIP/DMG packaging pass in CI](https://github.com/parm2006/freezlit/actions/runs/47723771921). Downloads are available as workflow artifacts; a new Mac GitHub Release has not been published. See [macos/README.md](macos/README.md).
-- **iPhone and Android:** native app projects bundle the existing study interface and save to private app-owned files. They do not need GitHub hosting, a browser tab, service workers, or IndexedDB. Native emulator/simulator verification is in progress; Android distribution uses an APK, while iPhone distribution needs Apple signing. See [mobile/README.md](mobile/README.md).
+- **Android:** [download the installed-app preview](https://github.com/parm2006/freezlit/releases/tag/android-preview-1), for Android 7+ with updated System WebView. It bundles the study interface and saves to private app-owned files. Native offline emulator tests passed; physical-device checks remain pending.
+- **iPhone/iPad:** native project and unsigned device build, with nine passing simulator/native-storage tests. The supported minimum is iOS 16 because the shared interface uses modern browser-engine APIs. Public installation needs Apple signing and TestFlight/App Store setup. See [mobile/README.md](mobile/README.md). Neither installed mobile edition uses service workers or IndexedDB for its library.
 
 Libraries are independent on each device. Use JSON export/import to transfer cards, images, and progress; automatic sync is not included. Linux desktop packaging is not maintained.
 
