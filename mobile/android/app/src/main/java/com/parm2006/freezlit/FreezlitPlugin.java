@@ -64,9 +64,13 @@ public class FreezlitPlugin extends Plugin {
             exporting = false; call.resolve(new JSObject().put("cancelled", true)); return;
         }
         storage.execute(() -> {
-            try (OutputStream output = getContext().getContentResolver().openOutputStream(result.getData().getData(), "wt")) {
-                if (output == null) throw new java.io.IOException("Could not open the selected file.");
-                output.write(LibraryStore.encode(call.getObject("library"), false)); output.flush(); call.resolve(new JSObject().put("ok", true));
+            try {
+                byte[] data = LibraryStore.encode(call.getObject("library"), false);
+                try (OutputStream output = getContext().getContentResolver().openOutputStream(result.getData().getData(), "wt")) {
+                    if (output == null) throw new java.io.IOException("Could not open the selected file.");
+                    output.write(data); output.flush();
+                }
+                call.resolve(new JSObject().put("ok", true));
             } catch (Exception error) { call.reject("Backup export failed. Your app library is unchanged.", error); }
             finally { exporting = false; }
         });

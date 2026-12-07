@@ -63,4 +63,5 @@ schemes:
         FreezlitTests: [test]
     test:
       targets:
-        - FreezlitTests
+        - name: FreezlitTests
+          parallelizable: false

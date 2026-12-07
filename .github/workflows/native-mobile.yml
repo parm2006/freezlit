@@ -50,18 +50,9 @@ jobs:
             adb shell svc wifi disable
             adb shell svc data disable
             cd mobile/android && ./gradlew :app:connectedDebugAndroidTest
-      - name: Build the signed Android release
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.FREEZLIT_ANDROID_KEYSTORE_BASE64 }}
-          FREEZLIT_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.FREEZLIT_ANDROID_KEYSTORE_PASSWORD }}
-        run: |
-          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
-            umask 077
-            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/freezlit-release.p12"
-            export FREEZLIT_ANDROID_KEYSTORE="$RUNNER_TEMP/freezlit-release.p12"
-            cd mobile/android
-            ./gradlew :app:assembleRelease
-          fi
+      - name: Build the Android release for local signing
+        run: ./gradlew :app:assembleRelease
+        working-directory: mobile/android
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -84,11 +75,16 @@ jobs:
       - run: brew install xcodegen
       - run: xcodegen generate --spec mobile/ios/project.yml
       - name: Test the bundled app and native files on iPhone simulator
+        timeout-minutes: 12
         run: |
           device=$(xcrun simctl list devices available --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const d=Object.values(JSON.parse(s).devices).flat().find(d=>d.name.startsWith('iPhone'));if(!d)process.exit(1);console.log(d.udid)})")
+          xcrun simctl boot "$device" || true
+          xcrun simctl bootstatus "$device" -b
           xcodebuild -project mobile/ios/Freezlit.xcodeproj -scheme Freezlit \
             -destination "platform=iOS Simulator,id=$device" \
             -derivedDataPath build/ios-tests -resultBundlePath build/ios-results \
+            -parallel-testing-enabled NO -destination-timeout 120 \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 90 \
             CODE_SIGNING_ALLOWED=NO test
       - name: Build the device app without a distribution identity
         run: |
