@@ -1,4 +1,4 @@
-> [Verified on the hosted macOS runner on December 6, 2026](https://github.com/parm2006/freezlit/actions/runs/47723771921): native XCTest/XCUITest, universal build, actual release-app smoke tests, and ZIP/DMG packaging passed. A new Mac GitHub Release has not been published; verified downloads are in the workflow artifacts. Native tests run on the runner's host architecture, while the binary contains both Intel and Apple Silicon slices.
+> [Verified on the hosted macOS runner on December 6, 2026](https://github.com/parm2006/freezlit/actions/runs/47723771921): native XCTest/XCUITest, universal build, actual release-app smoke tests, and ZIP/DMG packaging passed. [Download the Mac preview DMG](https://github.com/parm2006/freezlit/releases/download/mac-preview-1/Freezlit-macOS.dmg); the ZIP and checksums are on the [release page](https://github.com/parm2006/freezlit/releases/tag/mac-preview-1). Native tests run on the runner's host architecture, while the binary contains both Intel and Apple Silicon slices.
 
 # Freezlit for macOS
 

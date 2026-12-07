@@ -68,7 +68,7 @@ Reopen online to download updates, close all Freezlit windows, then reopen.
 | Platform | Download | Status |
 | --- | --- | --- |
 | Windows | Latest GitHub Release EXE installer | Published; the homepage tracks the latest stable installer. |
-| macOS | Native universal ZIP/DMG | Verified workflow artifacts; no new public Mac release published yet. Ad hoc signed and not notarized. |
+| macOS | Native universal ZIP/DMG | Verified preview published on GitHub Releases. Ad hoc signed and not notarized. |
 | Android phones | GitHub Release APK | Signed preview published; users allow installation from their browser/file manager. |
 
 The Android shell bundles the shared study UI with native private-file
@@ -78,6 +78,12 @@ current alternative-distribution and developer-verification requirements
 before publishing future releases. Store publication is outside the plan.
 
 ## Mac downloads
+
+[Download the Mac DMG](https://github.com/parm2006/freezlit/releases/download/mac-preview-1/Freezlit-macOS.dmg). The installer homepage has one direct
+Mac download button. Open the DMG, drag Freezlit to Applications, and launch it.
+The [release page](https://github.com/parm2006/freezlit/releases/tag/mac-preview-1) also includes a ZIP and SHA-256 checksums.
+
+For future builds:
 
 Run **macOS build and native checks** in GitHub Actions. Only use ZIP/DMG
 artifacts from a successful run with a passing `native-proof.json`. Attach

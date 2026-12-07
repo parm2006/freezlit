@@ -2,6 +2,18 @@
 
 # Verification — v1.1
 
+## Public Mac preview — December 6, 2026
+
+[Mac preview 1](https://github.com/parm2006/freezlit/releases/tag/mac-preview-1)
+contains the unchanged DMG and ZIP from successful native CI run `47723771921`
+on source `191209d426cf309449713670ee8905bdf97834fd`. SHA-256 values match the
+CI checksums. ZIP integrity, executable permissions, bundled UI, and both
+Intel/Apple Silicon binary slices were checked locally before publication.
+Only app archives and checksums were published; no native diagnostic library
+or user data is included. The homepage's single Mac button downloads the DMG.
+The build remains ad hoc signed and not notarized; no new physical-device
+or Intel runtime checks were performed for publication.
+
 ## Supported platforms — December 6, 2026
 
 Support is limited to Windows, macOS, and Android phones. The iOS project,

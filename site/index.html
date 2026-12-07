@@ -23,7 +23,9 @@
         <p class="description">Make flashcards, practice what you know, and come back stronger. Freezlit keeps your cards, images, and progress on your device.</p>
         <a id="download" class="button primary" href="https://github.com/parm2006/freezlit/releases/latest/download/FreezlitSetup.exe">Download for Windows <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></a>
         <p class="download-note">Latest release · Windows 10/11 · 64-bit</p>
-        <p class="alternative">Also available for <a href="#mac">Mac</a> and <a href="#mobile">Android phones</a>.</p>
+        <a class="button primary" href="https://github.com/parm2006/freezlit/releases/download/mac-preview-1/Freezlit-macOS.dmg">Download for Mac</a>
+        <p class="download-note">macOS 13+ · Intel &amp; Apple Silicon · DMG preview</p>
+        <p class="alternative">Also available for <a href="#mobile">Android phones</a>.</p>
       </div>
       <div class="preview" aria-label="Example Freezlit flashcard">
         <div class="preview-top"><span>Active Recall</span><span>1 / 8</span></div>
@@ -45,12 +47,6 @@
         <li><strong>Open Freezlit and start studying.</strong><span>Use the Desktop or Start Menu shortcut. Make a deck or import your existing cards.</span></li>
       </ol>
     </section>
-    <section id="mac" class="help" aria-labelledby="mac-title">
-      <h2 id="mac-title">A native app for your Mac.</h2>
-      <p>Freezlit supports macOS 13+ with a native desktop window and local library files. Intel and Apple Silicon builds are packaged together. Tested ZIP and DMG downloads are currently available as GitHub Actions artifacts; a public Mac release download is not published yet.</p>
-      <p><a href="https://github.com/parm2006/freezlit/blob/main/macos/README.md">Mac download and build instructions</a></p>
-      <p>The app is ad hoc signed and is not Apple notarized. For a trusted download, macOS may require approval in System Settings → Privacy &amp; Security → Open Anyway. Mac distribution does not require App Store publication or periodic signing refresh.</p>
-    </section>
     <section id="mobile" class="help" aria-labelledby="mobile-title">
       <h2 id="mobile-title">An installed app for Android.</h2>
       <p>Freezlit for Android bundles the study interface and saves libraries in the app’s own files. Studying does not need Wi-Fi or a browser tab.</p>
@@ -60,6 +56,7 @@
       <p>Supported platforms: Windows, macOS, and Android phones. iPhone and iPad are not supported.</p>
     </section>
     <aside class="help" aria-label="Installation notes">
+      <p><strong>Mac:</strong> Open the DMG and drag Freezlit to Applications. If macOS blocks this trusted download, use System Settings → Privacy &amp; Security → Open Anyway.</p>
       <p><strong>Installation notes.</strong> The Windows app is unsigned, so Windows may show a reputation warning. Only run downloads you trust. If prompted for a missing browser runtime, install <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">Microsoft WebView2</a>.</p>
       <p>Already installed? Use the <strong>Update Freezlit</strong> shortcut. Need release notes or a different download? <a href="https://github.com/parm2006/freezlit/releases/latest">View the latest release</a>.</p>
     </aside>

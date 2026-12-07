@@ -36,9 +36,13 @@ try{
  await page.route(latest,route=>route.fulfill({status:200,headers:{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="FreezlitSetup.exe"'},body:'installer-link-check'}));
  const downloadEvent=page.waitForEvent('download');await page.getByRole('link',{name:'Download for Windows'}).click();
  const download=await downloadEvent;assert.equal(download.suggestedFilename(),'FreezlitSetup.exe');
- await page.getByRole('link',{name:'Mac',exact:true}).click();
- assert.equal(new URL(page.url()).hash,'#mac');
- assert.equal(await page.getByRole('heading',{name:'A native app for your Mac.'}).isVisible(),true);
+ const mac='https://github.com/parm2006/freezlit/releases/download/mac-preview-1/Freezlit-macOS.dmg';
+ const macButton=page.getByRole('link',{name:'Download for Mac',exact:true});
+ assert.equal(await macButton.count(),1);
+ assert.equal(await macButton.getAttribute('href'),mac);
+ await page.route(mac,route=>route.fulfill({status:200,headers:{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="Freezlit-macOS.dmg"'},body:'mac-download-check'}));
+ const macDownloadEvent=page.waitForEvent('download');await macButton.click();
+ assert.equal((await macDownloadEvent).suggestedFilename(),'Freezlit-macOS.dmg');
  await page.getByRole('link',{name:'Android phones',exact:true}).click();
  assert.equal(new URL(page.url()).hash,'#mobile');
  assert.equal(await page.getByRole('heading',{name:'An installed app for Android.'}).isVisible(),true);
