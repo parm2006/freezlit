@@ -13,9 +13,9 @@ Python service, or App Store listing is required for this edition.
 3. Run **Actions → Publish Freezlit website → Run workflow** from that branch.
    It checks the installer page and the app in Chromium and WebKit before deploying.
 4. Share the deployment URL returned by the workflow. For this repository,
-   the expected homepage is `https://parm2006.github.io/freezlit/`, with the
-   web app at `https://parm2006.github.io/freezlit/app/`. These are not confirmed
-   live deployments from this checkout.
+   the homepage is [parm2006.github.io/freezlit](https://parm2006.github.io/freezlit/),
+   with the web app at [parm2006.github.io/freezlit/app/](https://parm2006.github.io/freezlit/app/).
+   Both were published and verified on December 6, 2026.
 
 The homepage's **Download for Windows** button uses GitHub's stable latest
 asset URL: `https://github.com/parm2006/freezlit/releases/latest/download/FreezlitSetup.exe`.

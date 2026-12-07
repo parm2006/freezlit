@@ -4,9 +4,10 @@ A free study app that keeps your cards, images, and progress on your device. No 
 
 ## Windows install
 
-The prepared [installer homepage](site/index.html) provides a direct download
-of the latest `FreezlitSetup.exe`, installation steps, and a link to the mobile
-web app. Build the complete GitHub Pages site with `npm run build:site` and
+The [installer homepage](https://parm2006.github.io/freezlit/) provides a direct
+download of the latest `FreezlitSetup.exe`, installation steps, and a link to
+the [mobile web app](https://parm2006.github.io/freezlit/app/).
+Build the complete GitHub Pages site with `npm run build:site` and
 publish `dist/site/`; see [DISTRIBUTION.md](DISTRIBUTION.md).
 
 Close Freezlit, then download **FreezlitSetup.exe** from [Releases](https://github.com/parm2006/freezlit/releases/latest) and run it once. It installs for your Windows user and adds **Freezlit** and **Update Freezlit** shortcuts to your Desktop and Start Menu. No administrator access is needed. Existing decks, images and progress are preserved. This new installer replaces the old copy-based installation; older releases need this one-time installation before they can update themselves.
@@ -19,7 +20,7 @@ After that, open **Update Freezlit**, download the available update, close the s
 
 - **Windows:** existing installer and desktop window.
 - **macOS:** native AppKit/WKWebView app for macOS 13+, with restored build, native test, smoke-test, and universal ZIP/DMG workflow. The new workflow must pass on a Mac before its build can be called verified. See [macos/README.md](macos/README.md).
-- **iPhone and Android:** installable web app with a touch-friendly layout, offline study, and browser-local storage. No desktop server is needed. The web build and publishing workflow are prepared; this checkout has not been published. See [DISTRIBUTION.md](DISTRIBUTION.md) for publishing and installation.
+- **iPhone and Android:** [installable web app](https://parm2006.github.io/freezlit/app/) with a touch-friendly layout, offline study, and browser-local storage. No desktop server is needed. See [DISTRIBUTION.md](DISTRIBUTION.md) for publishing and installation.
 
 Libraries are independent on each device. Use JSON export/import to transfer cards, images, and progress; automatic sync is not included. Linux desktop packaging is not maintained.
 

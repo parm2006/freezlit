@@ -38,7 +38,7 @@ jobs:
             MARKETING_VERSION="$version" build
           codesign --force --deep --sign - build/macos-release/Build/Products/Release/Freezlit.app
           codesign --verify --deep --strict build/macos-release/Build/Products/Release/Freezlit.app
-          lipo -verify_arch arm64 x86_64 build/macos-release/Build/Products/Release/Freezlit.app/Contents/MacOS/Freezlit
+          lipo build/macos-release/Build/Products/Release/Freezlit.app/Contents/MacOS/Freezlit -verify_arch arm64 x86_64
       - name: Launch the release app with isolated data
         timeout-minutes: 5
         run: |
