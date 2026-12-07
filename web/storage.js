@@ -2,11 +2,14 @@ import {flattenLibrary,diffRecords} from './storage-delta.js';
 import {prepareImages,portableLibrary} from './media.js';
 import {isBrowserApp} from './platform.js';
 import {readBrowserSnapshot,writeBrowserSnapshot} from './browser-storage.js';
-// The study UI uses the Mac bridge, Windows service, or standalone browser storage.
+// The study UI uses native bridges, the Windows service, or standalone browser storage.
 import {validImage,uid} from './engine.js';
 function bridge(){return globalThis.window?.webkit?.messageHandlers?.freezlit}
-export function isNativeApp(){return typeof bridge()?.postMessage==='function'}
-async function native(action,payload={}){return await bridge().postMessage({action,...payload})}
+export function isNativeApp(){return typeof bridge()?.postMessage==='function'||typeof globalThis.window?.freezlitMobile?.loadLibrary==='function'}
+async function native(action,payload={}){
+ if(globalThis.window?.freezlitMobile){const methods={load:'loadLibrary',save:'saveLibrary',export:'exportLibrary',speak:'speak',cancelSpeech:'cancelSpeech'};return await window.freezlitMobile[methods[action]](payload)}
+ return await bridge().postMessage({action,...payload});
+}
 let revision;
 let savedRecords=new Map(),pendingSave=null;
 const imageFields=['termImage','definitionImage','promptImage','answerImage'];

@@ -1,0 +1,25 @@
+import {build} from 'esbuild';
+import {mkdir,readFile,writeFile,copyFile,cp} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),target=path.join(root,'mobile','www');
+await mkdir(target,{recursive:true});
+await build({entryPoints:[path.join(root,'web','mobile-entry.js')],outfile:path.join(target,'app-mobile.js'),bundle:true,format:'iife',target:['safari15','chrome90'],legalComments:'eof'});
+for(const file of ['style.css','icon.svg'])await copyFile(path.join(root,'web',file),path.join(target,file));
+await copyFile(path.join(root,'LICENSE'),path.join(target,'LICENSE.txt'));
+let html=await readFile(path.join(root,'web','index.html'),'utf8');
+html=html.replace('width=device-width,initial-scale=1','width=device-width,initial-scale=1,viewport-fit=cover');
+html=html.replace('<script type="module" src="app.js"></script>','<script defer src="app-mobile.js"></script>');
+const policy="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'";
+html=html.replace('<head>',`<head><meta http-equiv="Content-Security-Policy" content="${policy}">`);
+assert.ok(!html.includes('freezlit-storage')&&!html.includes('pwa.js')&&html.includes('app-mobile.js'));
+await writeFile(path.join(target,'index.html'),html);
+await mkdir(path.join(root,'mobile','ios','Resources'),{recursive:true});
+await writeFile(path.join(root,'mobile','ios','Resources','capacitor.config.json'),await readFile(path.join(root,'capacitor.config.json')));
+await cp(target,path.join(root,'mobile','ios','public'),{recursive:true});
+const testAssets=path.join(root,'mobile','android','app','src','androidTest','assets');
+await mkdir(testAssets,{recursive:true});
+await copyFile(path.join(root,'tests','native-mobile-smoke.js'),path.join(testAssets,'native-mobile-smoke.js'));
+console.log('Bundled offline native mobile UI. No hosted URL, service worker, or browser storage is used.');

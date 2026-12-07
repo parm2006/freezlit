@@ -1,0 +1,8 @@
+{
+  "appId": "com.parm2006.freezlit",
+  "appName": "Freezlit",
+  "webDir": "mobile/www",
+  "android": { "path": "mobile/android", "allowMixedContent": false },
+  "ios": { "path": "mobile/ios", "contentInset": "always" },
+  "server": { "hostname": "localhost", "androidScheme": "https" }
+}

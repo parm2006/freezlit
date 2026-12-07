@@ -1,0 +1,45 @@
+const checks=[];
+const assert=(condition,message)=>{if(!condition)throw Error(message)};
+const wait=async(condition,label)=>{
+ const deadline=Date.now()+15000;
+ while(Date.now()<deadline){if(condition())return;await new Promise(resolve=>setTimeout(resolve,80))}
+ throw Error(label);
+};
+const click=selector=>{const element=document.querySelector(selector);assert(element,'Missing '+selector);element.click()};
+const value=(selector,text)=>{const element=document.querySelector(selector);assert(element,'Missing '+selector);element.value=text;element.dispatchEvent(new Event('input',{bubbles:true}))};
+const flush=async()=>assert(await window.freezlitFlushPendingWork(),'Native save failed');
+await wait(()=>document.querySelector('.study-card'),'Bundled app did not boot');
+assert(window.freezlitMobile,'Native bridge missing');
+assert(!document.querySelector('meta[name="freezlit-storage"]'),'Native app must not use browser storage');
+await flush();
+const initial=await window.freezlitMobile.loadLibrary();
+assert(initial.library.decks.length===1&&initial.library.decks[0].cards.length===8,'Fresh native library must have eight starter cards');
+checks.push('Bundled first launch and native local save');
+window.fetch=()=>{throw Error('The installed app must not need a hosted server')};
+click('[data-action="flip"]');
+assert(document.querySelector('.study-card.revealed'),'Touch flashcard did not flip');
+click('[data-action="edit-deck"]');
+await wait(()=>document.querySelector('[data-draft="title"]'),'Editor did not open');
+value('[data-draft="title"]','Native phone proof');
+value('[data-field="additionalInfo"]','Native local storage, not browser storage.');
+const canvas=document.createElement('canvas');canvas.width=32;canvas.height=32;
+canvas.getContext('2d').fillRect(0,0,32,32);
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+const transfer=new DataTransfer();transfer.items.add(new File([blob],'native-proof.png',{type:'image/png'}));
+const input=document.querySelector('[data-image-field="termImage"]');input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+await wait(()=>document.querySelector('.image-edit img'),'Native image attachment failed');
+await flush();click('[data-action="save-deck"]');
+await wait(()=>document.querySelector('h1')?.textContent==='Native phone proof','Native deck did not save');await flush();
+const saved=await window.freezlitMobile.loadLibrary();
+assert(saved.library.decks[0].title==='Native phone proof','Saved title missing');
+assert(Object.values(saved.library.media).some(image=>image.startsWith('data:image/png;base64,')),'Native image data missing');
+assert(saved.library.decks[0].cards[0].additionalInfo==='Native local storage, not browser storage.','Card edits missing');
+checks.push('Touch study, editor, image, and app-owned file persistence without fetch');
+const conflict=await window.freezlitMobile.saveLibrary({library:saved.library,expectedRevision:'stale'});
+assert(conflict.code==='conflict','Stale native save must be rejected');
+let rejected=false;try{await window.freezlitMobile.saveLibrary({library:{},expectedRevision:saved.revision})}catch{rejected=true}
+assert(rejected,'Invalid native library must be rejected');
+assert((await window.freezlitMobile.loadLibrary()).revision===saved.revision,'Rejected saves changed the native library');
+await window.freezlitMobile.cancelSpeech();
+checks.push('Conflict and invalid-save preservation; native speech cancellation');
+return {passed:true,checks};

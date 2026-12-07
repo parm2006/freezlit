@@ -189,5 +189,28 @@ await test('Windows speech cancels previous audio and uses selected language/rat
  await speakText('burial mounds','en-GB');assert.equal(calls[0],'cancel');assert.equal(calls[1].text,'burial mounds');assert.equal(calls[1].lang,'en-GB');assert.equal(calls[1].rate,.9);stopSpeech();assert.equal(calls[2],'cancel');
 });
 
+await test('Installed mobile app saves native files, exports with its file picker, and bypasses HTTP/browser storage',async()=>{
+ const calls=[];let saved;
+ const plugin={
+  async loadLibrary(){calls.push('load');return {library:saved??null,revision:saved?'phone-revision':'empty'}},
+  async saveLibrary(payload){calls.push(payload);saved=payload.library;return {ok:true,revision:'phone-revision'}},
+  async exportLibrary(payload){calls.push(payload);return {cancelled:true}},
+  async speak(payload){calls.push(payload)},async cancelSpeech(){calls.push('stop')}
+ };
+ globalThis.window={freezlitMobile:plugin};forbidFetch();
+ assert.equal(isNativeApp(),true);assert.equal(await readLibrary(),null);
+ const withImage=structuredClone(library);withImage.decks[0].cards[0].termImage=image;
+ assert.equal(await storeImage(image),image);
+ await writeLibrary(withImage);assert.equal(calls[1].expectedRevision,'empty');
+ assert.deepEqual(decodeLibrary(saved),withImage);
+ assert.deepEqual(await readLibrary(),withImage);
+ assert.deepEqual(await exportLibrary(withImage,'phone.json'),{cancelled:true});
+ assert.equal(calls[3].name,'phone.json');assert.deepEqual(decodeLibrary(calls[3].library),withImage);
+ await speakText('offline app','fr-FR');assert.deepEqual(calls[4],{text:'offline app',language:'fr-FR'});
+ stopSpeech();assert.equal(calls[5],'stop');
+ plugin.saveLibrary=async()=>({ok:false,code:'conflict'});
+ await assert.rejects(writeLibrary(withImage),StorageConflict);
+});
+
 console.log(`\n${passed} storage tests passed; ${failed} failed`);
 process.exitCode=failed?1:0;

@@ -1,7 +1,7 @@
 import {isBrowserApp} from './platform.js';
 export const isImagePointer=value=>typeof value==='string'&&/^\/api\/media\/[a-f0-9]{64}$/.test(value);
 export const thumbnail=value=>isImagePointer(value)?value.replace('/media/','/thumb/'):value;
-const native=()=>typeof globalThis.window?.webkit?.messageHandlers?.freezlit?.postMessage==='function';
+const native=()=>typeof globalThis.window?.webkit?.messageHandlers?.freezlit?.postMessage==='function'||typeof globalThis.window?.freezlitMobile?.loadLibrary==='function';
 export async function storeImage(value){
  if(!value||isImagePointer(value)||native()||isBrowserApp())return value;
  if(!/^data:image\/(png|jpeg|webp|gif);base64,/.test(value))throw Error('Invalid image.');

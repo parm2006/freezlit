@@ -12,6 +12,6 @@ await copyFile(path.join(root,'web','icon.svg'),path.join(target,'icon.svg'));
 await writeFile(path.join(target,'.nojekyll'),'');
 const html=await readFile(path.join(target,'index.html'),'utf8');
 assert.ok(html.includes('https://github.com/parm2006/freezlit/releases/latest/download/FreezlitSetup.exe'));
-assert.ok(html.includes('href="app/"'));
+assert.ok(html.includes('href="#mobile"'));
 assert.ok((await readFile(path.join(target,'app','index.html'),'utf8')).includes('freezlit-storage'));
 console.log('Built GitHub Pages installer homepage and mobile app in dist/site.');

@@ -36,10 +36,10 @@ try{
  await page.route(latest,route=>route.fulfill({status:200,headers:{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="FreezlitSetup.exe"'},body:'installer-link-check'}));
  const downloadEvent=page.waitForEvent('download');await page.getByRole('link',{name:'Download for Windows'}).click();
  const download=await downloadEvent;assert.equal(download.suggestedFilename(),'FreezlitSetup.exe');
- await page.getByRole('link',{name:'Open the web app'}).click();await page.locator('.study-card').waitFor();
- assert.equal(new URL(page.url()).pathname,'/freezlit/app/');
- assert.equal(await page.evaluate(()=>window.freezlitFlushPendingWork()),true);
+ await page.getByRole('link',{name:'Mobile apps',exact:true}).click();
+ assert.equal(new URL(page.url()).hash,'#mobile');
+ assert.equal(await page.getByRole('heading',{name:'Installed apps for your phone.'}).isVisible(),true);
  assert.deepEqual(errors,[]);
  await context.close();
- console.log('PASS installer page: desktop/mobile layout, stable latest-release download, and bundled web-app entry.');
+ console.log('PASS installer page: desktop/mobile layout, stable latest-release download, and native-mobile information.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}

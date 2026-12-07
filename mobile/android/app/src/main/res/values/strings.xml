@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Freezlit</string>
+    <string name="title_activity_main">Freezlit</string>
+    <string name="package_name">com.parm2006.freezlit</string>
+    <string name="custom_url_scheme">com.parm2006.freezlit</string>
+</resources>

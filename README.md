@@ -6,7 +6,7 @@ A free study app that keeps your cards, images, and progress on your device. No 
 
 The [installer homepage](https://parm2006.github.io/freezlit/) provides a direct
 download of the latest `FreezlitSetup.exe`, installation steps, and a link to
-the [mobile web app](https://parm2006.github.io/freezlit/app/).
+information about the installed mobile apps.
 Build the complete GitHub Pages site with `npm run build:site` and
 publish `dist/site/`; see [DISTRIBUTION.md](DISTRIBUTION.md).
 
@@ -20,7 +20,7 @@ After that, open **Update Freezlit**, download the available update, close the s
 
 - **Windows:** existing installer and desktop window.
 - **macOS:** native AppKit/WKWebView app for macOS 13+. [Native tests, the universal build, release-app smoke tests, and ZIP/DMG packaging pass in CI](https://github.com/parm2006/freezlit/actions/runs/47723771921). Downloads are available as workflow artifacts; a new Mac GitHub Release has not been published. See [macos/README.md](macos/README.md).
-- **iPhone and Android:** [installable web app](https://parm2006.github.io/freezlit/app/) with a touch-friendly layout, offline study, and browser-local storage. No desktop server is needed. See [DISTRIBUTION.md](DISTRIBUTION.md) for publishing and installation.
+- **iPhone and Android:** native app projects bundle the existing study interface and save to private app-owned files. They do not need GitHub hosting, a browser tab, service workers, or IndexedDB. Native emulator/simulator verification is in progress; Android distribution uses an APK, while iPhone distribution needs Apple signing. See [mobile/README.md](mobile/README.md).
 
 Libraries are independent on each device. Use JSON export/import to transfer cards, images, and progress; automatic sync is not included. Linux desktop packaging is not maintained.
 
@@ -78,7 +78,7 @@ python server.py
 
 The app opens in its own desktop window. A headless local-server mode for development is available with `python server.py --no-browser --port 8765`. `FREEZLIT_DATA_DIR` can select an isolated storage directory. For the native Mac app, follow [macos/README.md](macos/README.md).
 
-The standalone web edition needs Node.js 22+ to build, and static HTTPS hosting to install on a phone:
+The retained browser edition needs Node.js 22+ to build. It remains available for existing users to export their libraries; it is no longer the mobile distribution plan:
 
 ```sh
 npm ci
