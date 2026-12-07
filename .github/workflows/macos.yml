@@ -1,0 +1,67 @@
+name: macOS build and native checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: npm run native:web
+      - run: brew install xcodegen
+      - name: Generate native project and icon
+        run: |
+          swift macos/tools/render-icon.swift macos/Freezlit/AppIcon.iconset
+          iconutil -c icns macos/Freezlit/AppIcon.iconset -o macos/Freezlit/AppIcon.icns
+          xcodegen generate --spec macos/project.yml
+      - name: Run native storage, bridge, and UI tests
+        run: |
+          xcodebuild -project macos/Freezlit.xcodeproj -scheme Freezlit \
+            -destination "platform=macOS,arch=$(uname -m)" \
+            -derivedDataPath build/macos-tests -resultBundlePath build/macos-results \
+            CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES test
+      - name: Build universal app
+        run: |
+          version=$(node -p "JSON.parse(require('fs').readFileSync('package.json')).version")
+          xcodebuild -project macos/Freezlit.xcodeproj -scheme Freezlit -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build/macos-release \
+            CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=NO ARCHS='arm64 x86_64' \
+            MARKETING_VERSION="$version" build
+          codesign --force --deep --sign - build/macos-release/Build/Products/Release/Freezlit.app
+          codesign --verify --deep --strict build/macos-release/Build/Products/Release/Freezlit.app
+          lipo -verify_arch arm64 x86_64 build/macos-release/Build/Products/Release/Freezlit.app/Contents/MacOS/Freezlit
+      - name: Launch the release app with isolated data
+        timeout-minutes: 5
+        run: |
+          mkdir -p build/macos-proof
+          FREEZLIT_DATA_DIR="$RUNNER_TEMP/freezlit-smoke" \
+          FREEZLIT_SMOKE_OUTPUT="$PWD/build/macos-proof" \
+            build/macos-release/Build/Products/Release/Freezlit.app/Contents/MacOS/Freezlit --smoke-test
+          node -e "if(!JSON.parse(require('fs').readFileSync('build/macos-proof/native-proof.json')).passed)process.exit(1)"
+      - name: Package verified app
+        run: |
+          mkdir -p dist/macos-dmg
+          ditto -c -k --sequesterRsrc --keepParent build/macos-release/Build/Products/Release/Freezlit.app dist/Freezlit-macOS.zip
+          ditto build/macos-release/Build/Products/Release/Freezlit.app dist/macos-dmg/Freezlit.app
+          ln -s /Applications dist/macos-dmg/Applications
+          hdiutil create -volname Freezlit -srcfolder dist/macos-dmg -ov -format UDZO dist/Freezlit-macOS.dmg
+          shasum -a 256 dist/Freezlit-macOS.zip dist/Freezlit-macOS.dmg > dist/SHA256SUMS-macOS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Freezlit-macOS
+          path: |
+            dist/Freezlit-macOS.zip
+            dist/Freezlit-macOS.dmg
+            dist/SHA256SUMS-macOS.txt
+            build/macos-proof/
+            build/macos-results/

@@ -1,8 +1,13 @@
 # freezlit
 
-A free Windows study app that keeps your cards, images, and progress on your computer. No account or subscription. Independently built around familiar Quizlet study modes and Anki-style scheduled recall.
+A free study app that keeps your cards, images, and progress on your device. No account or subscription. Independently built around familiar Quizlet study modes and Anki-style scheduled recall.
 
 ## Windows install
+
+The prepared [installer homepage](site/index.html) provides a direct download
+of the latest `FreezlitSetup.exe`, installation steps, and a link to the mobile
+web app. Build the complete GitHub Pages site with `npm run build:site` and
+publish `dist/site/`; see [DISTRIBUTION.md](DISTRIBUTION.md).
 
 Close Freezlit, then download **FreezlitSetup.exe** from [Releases](https://github.com/parm2006/freezlit/releases/latest) and run it once. It installs for your Windows user and adds **Freezlit** and **Update Freezlit** shortcuts to your Desktop and Start Menu. No administrator access is needed. Existing decks, images and progress are preserved. This new installer replaces the old copy-based installation; older releases need this one-time installation before they can update themselves.
 
@@ -10,9 +15,13 @@ After that, open **Update Freezlit**, download the available update, close the s
 
 **Python is bundled in Freezlit.exe; no Python or pip installation is needed to use the release.** Windows 10/11, 64-bit, with Microsoft Edge WebView2 Runtime is required. Most Windows installations already have it. If the app reports it missing, install the [Microsoft WebView2 Evergreen Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). The executable is unsigned; Windows may show a reputation warning.
 
-## Supported platform
+## Platforms
 
-Windows is the only supported platform. macOS and Linux builds, testing, and releases are discontinued. Older Mac downloads and source are historical and unsupported.
+- **Windows:** existing installer and desktop window.
+- **macOS:** native AppKit/WKWebView app for macOS 13+, with restored build, native test, smoke-test, and universal ZIP/DMG workflow. The new workflow must pass on a Mac before its build can be called verified. See [macos/README.md](macos/README.md).
+- **iPhone and Android:** installable web app with a touch-friendly layout, offline study, and browser-local storage. No desktop server is needed. The web build and publishing workflow are prepared; this checkout has not been published. See [DISTRIBUTION.md](DISTRIBUTION.md) for publishing and installation.
+
+Libraries are independent on each device. Use JSON export/import to transfer cards, images, and progress; automatic sync is not included. Linux desktop packaging is not maintained.
 
 ## New in 1.5.5
 
@@ -66,7 +75,16 @@ python -m pip install -r requirements.txt
 python server.py
 ```
 
-The app opens in its own desktop window. A headless local-server mode for development is available with `python server.py --no-browser --port 8765`. `FREEZLIT_DATA_DIR` can select an isolated storage directory. Only Windows is supported and tested.
+The app opens in its own desktop window. A headless local-server mode for development is available with `python server.py --no-browser --port 8765`. `FREEZLIT_DATA_DIR` can select an isolated storage directory. For the native Mac app, follow [macos/README.md](macos/README.md).
+
+The standalone web edition needs Node.js 22+ to build, and static HTTPS hosting to install on a phone:
+
+```sh
+npm ci
+npm run build:web
+```
+
+Deploy only `dist/pwa/`. For a local preview, serve it with `python -m http.server 8080 --directory dist/pwa` and open `http://localhost:8080`. A phone needs an HTTPS URL; `localhost` refers to the phone itself. Cards stay in IndexedDB on that browser/device, including images. Clearing site data may erase the library, so export regular backups.
 
 ## Build and test
 
@@ -78,6 +96,6 @@ npm ci
 npm test
 ```
 
-See [VERIFICATION.md](VERIFICATION.md) for tested behavior. Automatic build and verification workflows target Windows only.
+See [VERIFICATION.md](VERIFICATION.md) for tested behavior. Separate workflows cover Windows, native macOS, and mobile web. `npm run test:mobile` checks the built web app using Chromium; set `FREEZLIT_TEST_WEBKIT=1` to include WebKit after installing the Playwright browsers. The web CI runs both engines. Browser emulation does not establish real iPhone/Android installation or native Mac compatibility.
 
 The source is MIT licensed. Bundled third-party runtime licenses are included with the release.

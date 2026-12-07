@@ -1,6 +1,15 @@
-> Current support: Windows only. Mac results below are historical; macOS verification and releases are discontinued.
+> Windows releases remain available. macOS verification/packaging automation is restored, pending a current native run. Mobile web checks now cover Chromium and WebKit; the older Mac results below remain historical.
 
 # Verification — v1.1
+
+## macOS restoration and mobile web — December 6, 2026
+
+- Existing JavaScript checks and all 40 Python regression tests pass locally. The Python tests used an isolated environment under `build/qa-python` with the existing Pillow/Velopack dependencies.
+- The standalone PWA and native Mac web bundle build successfully. The mobile suite passes in Chromium/Edge and WebKit, using synthetic libraries and static hosting under `/freezlit/` with no Python/API service.
+- The mobile suite checks 320–1180 px layouts, touch-sized controls, image picking, unfinished editor drafts, review progress, unfinished test answers, full JSON backup transfer to a separate browser profile, offline opening/editing/reloading, stale-writer rejection, aborted-transaction preservation, and unsupported future-format preservation. It also verifies that updates wait for open study windows to close, preserve the library, and leave other apps' caches intact. Study/editor/settings screenshots are under `build/mobile-qa/`.
+- The existing desktop Learn UI regression also passes after the shared layout changes.
+- The restored macOS workflow runs XCTest/XCUITest and the actual release-app smoke runner before creating universal ZIP/DMG artifacts. This Windows session cannot run Xcode, AppKit, Gatekeeper, or native Intel/Apple Silicon launch tests. A current successful native run is still required.
+- No web deployment, Mac release publication, native phone package, or App Store listing was created. Real iPhone/Android installation, speech, file-sharing, and upgrade checks remain necessary. Libraries do not sync automatically. See [DISTRIBUTION.md](DISTRIBUTION.md).
 
 ## v1.4.3 themed confirmations — 2026-11-12
 

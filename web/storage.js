@@ -1,6 +1,8 @@
 import {flattenLibrary,diffRecords} from './storage-delta.js';
 import {prepareImages,portableLibrary} from './media.js';
-// The same study UI uses a native Mac bridge or the Windows localhost service.
+import {isBrowserApp} from './platform.js';
+import {readBrowserSnapshot,writeBrowserSnapshot} from './browser-storage.js';
+// The study UI uses the Mac bridge, Windows service, or standalone browser storage.
 import {validImage,uid} from './engine.js';
 function bridge(){return globalThis.window?.webkit?.messageHandlers?.freezlit}
 export function isNativeApp(){return typeof bridge()?.postMessage==='function'}
@@ -59,10 +61,14 @@ export function decodeLibrary(library){
 }
 export class StorageConflict extends Error {constructor(){super('This save is based on an older library version. Your edits are still in this window; export a backup before reloading.');this.name='StorageConflict';this.code='conflict'}}
 export async function readLibrary(){
+ if(isBrowserApp()){const result=await readBrowserSnapshot();revision=result.revision;return decodeLibrary(result.library)}
  if(isNativeApp()){const result=await native('load');if(result&&Object.hasOwn(result,'library')){revision=result.revision;return decodeLibrary(result.library)}revision=undefined;return decodeLibrary(result)}
  const r=await fetch('/api/state');if(!r.ok)throw Error('Cannot read your saved library.');const result=await r.json();revision=r.headers?.get('ETag')??'0';const decoded=decodeLibrary(result);savedRecords=flattenLibrary(decoded);pendingSave=null;return decoded;
 }
 export async function writeLibrary(library){
+ if(isBrowserApp()){
+  try{revision=await writeBrowserSnapshot(encodeLibrary(library),revision??'empty')}catch(error){if(error.code==='conflict')throw new StorageConflict();throw error}return;
+ }
  if(isNativeApp()){const encoded=encodeLibrary(library);const result=await native('save',{library:encoded,expectedRevision:revision??'empty'});if(result?.code==='conflict')throw new StorageConflict();if(result?.ok===false)throw Error(result.error||'Cannot save your library.');revision=result?.revision;return}
  // Retry the exact previous operation before accepting newer edits: its response may have been lost after commit.
  if(pendingSave)await confirmPendingSave();

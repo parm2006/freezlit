@@ -26,3 +26,43 @@
 @media(prefers-reduced-motion:no-preference){.confirm-dialog[open]{animation:confirm-enter .16s cubic-bezier(.16,1,.3,1)}@keyframes confirm-enter{from{opacity:.9;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}
 
 .learn-shortcuts{margin:clamp(48px,10vh,100px) auto 0;text-align:center;padding:0 16px}
+
+.mobile-setup{border-top:1px solid var(--line);margin-top:32px;padding-top:28px}
+.mobile-setup ol{padding-left:22px;line-height:1.7;max-width:65ch}
+.mobile-setup li{margin:12px 0}
+.study-options{color:inherit}
+.study-options[open]>summary{display:none}
+.touch-hint{display:none}
+.edit-side,.card-row>.face,.stats-line>div{min-width:0}
+@media(max-width:760px){
+ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ #app{min-height:100dvh}
+ button,.upload-label,summary{min-height:44px}
+ input,select,textarea,.import-grid textarea,.search input,.study-toolbar select{font-size:16px}
+ .sidebar{min-width:0}
+ .sidebar nav{min-width:0;max-width:100%;overscroll-behavior-x:contain}
+ .sidebar-footer{flex-wrap:wrap}
+ .sidebar-footer button{font-size:12px}
+ .sidebar-footer button:nth-child(2){display:block}
+ .modes{overscroll-behavior-x:contain}
+ .study-options{margin-bottom:14px}
+ .study-options>summary,.study-options[open]>summary{display:list-item;font-size:14px}
+ .study-toolbar{margin:10px 0 16px}
+ .deck-head h1,.session-top,.test-choices label,.choice,.block{overflow-wrap:anywhere}
+ .study-toolbar .check{white-space:normal}
+ .study-toolbar select{max-width:100%}
+ .edit-row{grid-template-columns:20px minmax(0,1fr) 24px}
+ .image-edit{flex-wrap:wrap}
+ .stats-line{flex-wrap:wrap;gap:18px}
+ .party-input{width:100%;max-width:360px}
+ .settings-fields label{flex-wrap:wrap}
+ .settings-fields select{max-width:100%}
+ .ratings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rating small{font-size:12px}
+ .flash-nav button{flex:1}
+ .card-row .face img{max-width:100%}
+ .fatal{margin:24px;grid-column:1/-1}
+ #toast{max-width:calc(100vw - 32px);bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px),(pointer:coarse){.keyboard-hint{display:none}.touch-hint{display:inline}}
+@media(max-width:380px){main{padding-left:14px;padding-right:14px}.match-board{grid-template-columns:repeat(2,minmax(0,1fr))}}

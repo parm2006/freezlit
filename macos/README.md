@@ -1,4 +1,4 @@
-> Historical, unsupported source. Freezlit now supports Windows only; Mac builds, tests, and releases are discontinued.
+> Mac build and verification automation has been restored. Its current workflow must pass on macOS before a new download can be called verified; this Windows checkout cannot run Xcode or native Mac tests.
 
 # Freezlit for macOS
 
@@ -63,12 +63,19 @@ codesign --force --deep --sign - build/macos-release/Build/Products/Release/Free
 The result is
 `build/macos-release/Build/Products/Release/Freezlit.app`.
 
-The GitHub macOS workflow runs native XCTest and XCUITest checks, builds
+The GitHub `macOS build and native checks` workflow runs native XCTest and XCUITest checks, builds
 the universal app, launches the actual release app with isolated test
 data, and captures native WKWebView snapshots and a JSON proof report.
 It creates ZIP/DMG artifacts only after those checks pass. A successful
 Windows or browser test alone does not establish that the Mac app builds
 or runs. Check the macOS workflow result before calling a build verified.
+
+On GitHub, open Actions, run this workflow, and download `Freezlit-macOS`
+from a successful run. It contains the ZIP, DMG, SHA-256 checksums, native
+proof report, screenshots, and test results. Attach the ZIP, DMG, and checksums
+to a GitHub Release when ready to distribute. The workflow does not publish
+releases automatically. Intel and Apple Silicon slices are verified in the
+universal binary; native tests execute on the runner's host architecture.
 
 The app's explicit `--smoke-test` mode requires both `FREEZLIT_DATA_DIR`
 and `FREEZLIT_SMOKE_OUTPUT` to keep diagnostics separate from study data.
