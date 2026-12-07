@@ -19,7 +19,7 @@ After that, open **Update Freezlit**, download the available update, close the s
 ## Platforms
 
 - **Windows:** existing installer and desktop window.
-- **macOS:** native AppKit/WKWebView app for macOS 13+, with restored build, native test, smoke-test, and universal ZIP/DMG workflow. The new workflow must pass on a Mac before its build can be called verified. See [macos/README.md](macos/README.md).
+- **macOS:** native AppKit/WKWebView app for macOS 13+. [Native tests, the universal build, release-app smoke tests, and ZIP/DMG packaging pass in CI](https://github.com/parm2006/freezlit/actions/runs/47723771921). Downloads are available as workflow artifacts; a new Mac GitHub Release has not been published. See [macos/README.md](macos/README.md).
 - **iPhone and Android:** [installable web app](https://parm2006.github.io/freezlit/app/) with a touch-friendly layout, offline study, and browser-local storage. No desktop server is needed. See [DISTRIBUTION.md](DISTRIBUTION.md) for publishing and installation.
 
 Libraries are independent on each device. Use JSON export/import to transfer cards, images, and progress; automatic sync is not included. Linux desktop packaging is not maintained.

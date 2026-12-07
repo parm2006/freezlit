@@ -1,4 +1,4 @@
-> Mac build and verification automation has been restored. Its current workflow must pass on macOS before a new download can be called verified; this Windows checkout cannot run Xcode or native Mac tests.
+> [Verified on the hosted macOS runner on December 6, 2026](https://github.com/parm2006/freezlit/actions/runs/47723771921): native XCTest/XCUITest, universal build, actual release-app smoke tests, and ZIP/DMG packaging passed. A new Mac GitHub Release has not been published; verified downloads are in the workflow artifacts. Native tests run on the runner's host architecture, while the binary contains both Intel and Apple Silicon slices.
 
 # Freezlit for macOS
 

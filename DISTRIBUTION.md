@@ -96,7 +96,10 @@ be checked before advertising both as runtime verified.
 
 ## Release checks still needed
 
-Native Mac checks require a macOS runner. On real iPhone and Android
+Native Mac checks [passed on the hosted macOS runner](https://github.com/parm2006/freezlit/actions/runs/47723771921)
+on December 6, 2026, including release-app smoke tests and universal packaging.
+Real-device launch checks on both Mac architectures and Gatekeeper/notarization
+checks remain separate from that result. On real iPhone and Android
 hardware, verify Home Screen installation, first online launch, airplane
 mode reopen, image picking, keyboard editing, speech, backup export/import,
 and an upgrade with an existing library. Automated Chromium/WebKit mobile

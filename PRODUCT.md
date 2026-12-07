@@ -17,4 +17,4 @@ Quiet cream and green notebook interface, clear mode navigation and readable stu
 
 ## Supported platform
 
-Windows releases remain available through the GitHub Pages installer homepage. Mac verification and packaging automation is restored, pending a successful native workflow run. The mobile web edition is published under the site's /app/ path; native iOS/Android packages and store listings are not implemented. JSON backups transfer data between devices; there is no automatic synchronization. Linux desktop packaging is not maintained.
+Windows releases remain available through the GitHub Pages installer homepage. Mac native tests, universal build, release-app smoke tests, and ZIP/DMG packaging pass on the hosted macOS runner; downloads are workflow artifacts, with no new Mac GitHub Release published. The mobile web edition is published under the site's /app/ path; native iOS/Android packages and store listings are not implemented. JSON backups transfer data between devices; there is no automatic synchronization. Linux desktop packaging is not maintained.
