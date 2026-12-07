@@ -109,9 +109,9 @@ final class NativeSmokeRunner {
         checks.append("Native Write correction; one corrected history entry and immediate advance")
         let nextAnswer = try await call("""
             const snapshot=await window.webkit.messageHandlers.freezlit.postMessage({action:'load'});
-            const prompt=document.querySelector('.question-face').innerText;
+            const prompt=document.querySelector('.question-face').textContent.trim();
             const card=snapshot.library.decks[0].cards.find(card=>card.term===prompt);
-            if(!card)throw Error('The next native Write prompt is missing from the library.');
+            if(!card)throw Error('The next native Write prompt is missing from the library: '+JSON.stringify(prompt));
             return card.definition;
             """) as? String
         guard let nextAnswer else { throw SmokeFailure(label: "The next native Write answer is not text.") }
