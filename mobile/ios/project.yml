@@ -10,7 +10,7 @@ packages:
 settings:
   base:
     SWIFT_VERSION: '5.0'
-    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: '1,2'
 targets:
   Freezlit:
