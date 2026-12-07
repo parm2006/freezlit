@@ -36,9 +36,12 @@ try{
  await page.route(latest,route=>route.fulfill({status:200,headers:{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="FreezlitSetup.exe"'},body:'installer-link-check'}));
  const downloadEvent=page.waitForEvent('download');await page.getByRole('link',{name:'Download for Windows'}).click();
  const download=await downloadEvent;assert.equal(download.suggestedFilename(),'FreezlitSetup.exe');
- await page.getByRole('link',{name:'Mobile apps',exact:true}).click();
+ await page.getByRole('link',{name:'Mac',exact:true}).click();
+ assert.equal(new URL(page.url()).hash,'#mac');
+ assert.equal(await page.getByRole('heading',{name:'A native app for your Mac.'}).isVisible(),true);
+ await page.getByRole('link',{name:'Android phones',exact:true}).click();
  assert.equal(new URL(page.url()).hash,'#mobile');
- assert.equal(await page.getByRole('heading',{name:'Installed apps for your phone.'}).isVisible(),true);
+ assert.equal(await page.getByRole('heading',{name:'An installed app for Android.'}).isVisible(),true);
  assert.equal(await page.getByRole('link',{name:'Download Android preview'}).getAttribute('href'),'https://github.com/parm2006/freezlit/releases/download/android-preview-1/Freezlit-Android.apk');
  assert.deepEqual(errors,[]);
  await context.close();

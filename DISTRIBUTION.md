@@ -1,15 +1,15 @@
 # Distribution
 
-The mobile distribution plan is installed Android and iPhone apps. The
-existing study interface is bundled inside each native app, with libraries
-in app-owned private files. GitHub Pages is the download/instructions page;
-it does not host the installed app's UI or library. See
-[mobile/README.md](mobile/README.md) for the projects, storage, and build commands.
+Supported platforms are Windows, macOS, and Android phones. iPhone/iPad
+support has been dropped. All three supported editions keep libraries on
+the device and work offline. GitHub Pages hosts download instructions;
+it does not host the installed apps' UI or library.
 
-Android uses a signed APK. Release signing is local: the private key and
-password are not uploaded to GitHub. iPhone public distribution still needs
-Apple signing and TestFlight/App Store setup. Native build verification and
-public release availability are separate milestones.
+Windows uses the EXE installer, macOS uses a native app packaged as ZIP/DMG,
+and Android uses a signed APK. No App Store publication or periodic user
+signing refresh is required for these distribution routes. Android signing
+is local: the private key and password are not uploaded to GitHub. See
+[mobile/README.md](mobile/README.md) for Android builds and storage.
 
 ## Publish the installer page
 
@@ -63,27 +63,19 @@ directory. A new version waits for old app windows/tabs to close before
 activating, so an update does not replace scripts during a study session.
 Reopen online to download updates, close all Freezlit windows, then reopen.
 
-## Native distribution choices
+## Native distribution
 
-| Route | iPhone | Android | Recommendation |
-| --- | --- | --- | --- |
-| HTTPS / GitHub Pages PWA | Legacy browser edition | Legacy browser edition | Retained for existing backups; not the mobile-app distribution plan. |
-| GitHub Release download | An IPA download alone is not a general public install route. Signing and Apple's eligible distribution channels still apply. | A release-signed APK can be downloaded and installed with unknown-app permission; signing keys and updates must be managed. | Current Android plan; native project and local signing are implemented. |
-| TestFlight | Apple beta distribution, paid developer membership, beta review for external testing; builds expire after 90 days. | Not applicable. | Useful for testing a future native iOS package, not permanent distribution. |
-| App Store / Google Play | Native package, Apple signing, developer account, review, listing/privacy information. | Native package, Play developer account, signing, testing/review and listing requirements. | Store publication is separate from the native build and requires account setup. |
+| Platform | Download | Status |
+| --- | --- | --- |
+| Windows | Latest GitHub Release EXE installer | Published; the homepage tracks the latest stable installer. |
+| macOS | Native universal ZIP/DMG | Verified workflow artifacts; no new public Mac release published yet. Ad hoc signed and not notarized. |
+| Android phones | GitHub Release APK | Signed preview published; users allow installation from their browser/file manager. |
 
-The Apple Developer Program is currently USD 99/year (regional pricing and
-eligible waivers apply). Regional alternative iOS marketplaces and web
-distribution have their own eligibility and notarization rules; hosting an
-IPA on GitHub does not bypass those rules. Android also has evolving
-developer-verification requirements for distribution outside Google Play.
-Check the linked official rules before starting a native release.
-
-The Android and iOS shells now reuse the study UI with native file storage,
-export pickers, and speech. The interface ships in the binary. Signing,
-real-device checks, and store review remain separate requirements. The Mac
-AppKit shell does not run on iOS; iOS has its own UIKit/Capacitor project.
-Store acceptance cannot be assumed from an emulator/simulator build.
+The Android shell bundles the shared study UI with native private-file
+storage, export pickers, and speech. Future APK updates must reuse the
+existing signing key and increment the version code. Check Android's
+current alternative-distribution and developer-verification requirements
+before publishing future releases. Store publication is outside the plan.
 
 ## Mac downloads
 
@@ -100,7 +92,7 @@ be checked before advertising both as runtime verified.
 Native Mac checks [passed on the hosted macOS runner](https://github.com/parm2006/freezlit/actions/runs/47723771921)
 on December 6, 2026, including release-app smoke tests and universal packaging.
 Real-device launch checks on both Mac architectures and Gatekeeper/notarization
-checks remain separate from that result. On real iPhone and Android
+checks remain separate from that result. On real Android
 hardware, verify Home Screen installation, first online launch, airplane
 mode reopen, image picking, keyboard editing, speech, backup export/import,
 and an upgrade with an existing library. Automated Chromium/WebKit mobile
@@ -108,11 +100,8 @@ emulation complements these checks; it does not replace them.
 
 ## Official references (checked December 6, 2026)
 
-- [Apple: install a website on the Home Screen](https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios)
 - [Google: use web apps on Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid)
 - [GitHub: configure Pages publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 - [Android: alternative distribution](https://developer.android.com/distribute/marketing-tools/alternative-distribution)
 - [Android: developer verification](https://developer.android.com/developer-verification)
-- [Apple: program enrollment and fees](https://developer.apple.com/help/account/membership/program-enrollment/)
-- [Apple: TestFlight overview](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/)
-- [Apple: web distribution in the EU](https://developer.apple.com/support/web-distribution-eu/)
+- [Apple: opening Mac apps downloaded outside the App Store](https://support.apple.com/en-us/102445)

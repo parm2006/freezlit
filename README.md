@@ -6,7 +6,7 @@ A free study app that keeps your cards, images, and progress on your device. No 
 
 The [installer homepage](https://parm2006.github.io/freezlit/) provides a direct
 download of the latest `FreezlitSetup.exe`, installation steps, and a link to
-information about the installed mobile apps.
+Mac and Android installation information.
 Build the complete GitHub Pages site with `npm run build:site` and
 publish `dist/site/`; see [DISTRIBUTION.md](DISTRIBUTION.md).
 
@@ -21,9 +21,10 @@ After that, open **Update Freezlit**, download the available update, close the s
 - **Windows:** existing installer and desktop window.
 - **macOS:** native AppKit/WKWebView app for macOS 13+. [Native tests, the universal build, release-app smoke tests, and ZIP/DMG packaging pass in CI](https://github.com/parm2006/freezlit/actions/runs/47723771921). Downloads are available as workflow artifacts; a new Mac GitHub Release has not been published. See [macos/README.md](macos/README.md).
 - **Android:** [download the installed-app preview](https://github.com/parm2006/freezlit/releases/tag/android-preview-1), for Android 7+ with updated System WebView. It bundles the study interface and saves to private app-owned files. Native offline emulator tests passed; physical-device checks remain pending.
-- **iPhone/iPad:** native project and unsigned device build, with nine passing simulator/native-storage tests. The supported minimum is iOS 16 because the shared interface uses modern browser-engine APIs. Public installation needs Apple signing and TestFlight/App Store setup. See [mobile/README.md](mobile/README.md). Neither installed mobile edition uses service workers or IndexedDB for its library.
 
-Libraries are independent on each device. Use JSON export/import to transfer cards, images, and progress; automatic sync is not included. Linux desktop packaging is not maintained.
+Supported platforms are Windows, macOS, and Android phones. iPhone/iPad and Linux desktop packaging are not supported. Android uses native file storage rather than service workers or IndexedDB.
+
+Libraries are independent on each device. Use JSON export/import to transfer cards, images, and progress; automatic sync is not included.
 
 ## New in 1.5.5
 
@@ -98,6 +99,6 @@ npm ci
 npm test
 ```
 
-See [VERIFICATION.md](VERIFICATION.md) for tested behavior. Separate workflows cover Windows, native macOS, and mobile web. `npm run test:mobile` checks the built web app using Chromium; set `FREEZLIT_TEST_WEBKIT=1` to include WebKit after installing the Playwright browsers. The web CI runs both engines. Browser emulation does not establish real iPhone/Android installation or native Mac compatibility.
+See [VERIFICATION.md](VERIFICATION.md) for tested behavior. Separate workflows cover Windows, native macOS, installed Android, and the retained browser edition. `npm run test:mobile` checks the built web app using Chromium; set `FREEZLIT_TEST_WEBKIT=1` to include WebKit after installing the Playwright browsers. The web CI runs both engines. Browser emulation does not establish real Android installation or native Mac compatibility.
 
 The source is MIT licensed. Bundled third-party runtime licenses are included with the release.

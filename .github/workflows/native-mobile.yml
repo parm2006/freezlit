@@ -1,12 +1,10 @@
-name: Installed mobile apps
+name: Installed Android app
 on:
   push:
     paths:
       - 'mobile/**'
       - 'web/**'
       - 'tests/native-mobile-smoke.js'
-      - 'macos/Freezlit/LibraryStore.swift'
-      - 'macos/FreezlitTests/LibraryStoreTests.swift'
       - 'scripts/build-mobile.mjs'
       - 'package*.json'
       - 'capacitor.config.json'
@@ -62,39 +60,3 @@ jobs:
             mobile/android/app/build/outputs/apk/release/*.apk
             mobile/android/app/build/reports/androidTests/
             mobile/android/app/build/outputs/androidTest-results/
-  ios:
-    runs-on: macos-26
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm ci
-      - run: npm run build:mobile
-      - run: brew install xcodegen
-      - run: xcodegen generate --spec mobile/ios/project.yml
-      - name: Test the bundled app and native files on iPhone simulator
-        timeout-minutes: 12
-        run: |
-          device=$(xcrun simctl list devices available --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const d=Object.values(JSON.parse(s).devices).flat().find(d=>d.name.startsWith('iPhone'));if(!d)process.exit(1);console.log(d.udid)})")
-          xcrun simctl boot "$device" || true
-          xcrun simctl bootstatus "$device" -b
-          xcodebuild -project mobile/ios/Freezlit.xcodeproj -scheme Freezlit \
-            -destination "platform=iOS Simulator,id=$device" \
-            -derivedDataPath build/ios-tests -resultBundlePath build/ios-results \
-            -parallel-testing-enabled NO -destination-timeout 120 \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 90 \
-            CODE_SIGNING_ALLOWED=NO test
-      - name: Build the device app without a distribution identity
-        run: |
-          xcodebuild -project mobile/ios/Freezlit.xcodeproj -scheme Freezlit -configuration Release \
-            -destination 'generic/platform=iOS' -derivedDataPath build/ios-device \
-            CODE_SIGNING_ALLOWED=NO build
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Freezlit-iOS-Unsigned
-          path: |
-            build/ios-device/Build/Products/Release-iphoneos/Freezlit.app/
-            build/ios-results/

@@ -22,9 +22,6 @@ macos/Freezlit.xcodeproj/
 
 # Generated mobile bundles, native build output, and local signing identities
 mobile/www/
-mobile/ios/Resources/capacitor.config.json
-mobile/ios/public/
-mobile/ios/Freezlit.xcodeproj/
 mobile/android/.gradle/
 mobile/android/app/build/
 mobile/android/build/
@@ -34,7 +31,6 @@ mobile/android/app/src/androidTest/assets/
 mobile/android/capacitor-cordova-android-plugins/
 *.keystore
 *.jks
-*.mobileprovision
 /.private/
 mobile/android/app/src/main/res/drawable*/splash.png
 mobile/android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml

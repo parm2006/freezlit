@@ -23,7 +23,7 @@
         <p class="description">Make flashcards, practice what you know, and come back stronger. Freezlit keeps your cards, images, and progress on your device.</p>
         <a id="download" class="button primary" href="https://github.com/parm2006/freezlit/releases/latest/download/FreezlitSetup.exe">Download for Windows <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></a>
         <p class="download-note">Latest release · Windows 10/11 · 64-bit</p>
-        <p class="alternative">Looking for the phone version? <a href="#mobile">Mobile apps</a></p>
+        <p class="alternative">Also available for <a href="#mac">Mac</a> and <a href="#mobile">Android phones</a>.</p>
       </div>
       <div class="preview" aria-label="Example Freezlit flashcard">
         <div class="preview-top"><span>Active Recall</span><span>1 / 8</span></div>
@@ -45,13 +45,19 @@
         <li><strong>Open Freezlit and start studying.</strong><span>Use the Desktop or Start Menu shortcut. Make a deck or import your existing cards.</span></li>
       </ol>
     </section>
+    <section id="mac" class="help" aria-labelledby="mac-title">
+      <h2 id="mac-title">A native app for your Mac.</h2>
+      <p>Freezlit supports macOS 13+ with a native desktop window and local library files. Intel and Apple Silicon builds are packaged together. Tested ZIP and DMG downloads are currently available as GitHub Actions artifacts; a public Mac release download is not published yet.</p>
+      <p><a href="https://github.com/parm2006/freezlit/blob/main/macos/README.md">Mac download and build instructions</a></p>
+      <p>The app is ad hoc signed and is not Apple notarized. For a trusted download, macOS may require approval in System Settings → Privacy &amp; Security → Open Anyway. Mac distribution does not require App Store publication or periodic signing refresh.</p>
+    </section>
     <section id="mobile" class="help" aria-labelledby="mobile-title">
-      <h2 id="mobile-title">Installed apps for your phone.</h2>
+      <h2 id="mobile-title">An installed app for Android.</h2>
       <p>Freezlit for Android bundles the study interface and saves libraries in the app’s own files. Studying does not need Wi-Fi or a browser tab.</p>
       <a class="button primary" href="https://github.com/parm2006/freezlit/releases/download/android-preview-1/Freezlit-Android.apk">Download Android preview</a>
       <p class="download-note">Android 7.0+ with updated System WebView · APK · Preview release</p>
       <p>Download on your Android phone, open the APK, and allow installation from your browser or file manager if Android asks. Keep JSON backups; uninstalling or clearing app data can remove your library. <a href="https://github.com/parm2006/freezlit/releases/tag/android-preview-1">Preview notes &amp; checksums</a></p>
-      <p><strong>iPhone:</strong> The native app passed simulator tests and builds for iPhone. Public installation needs Apple signing and TestFlight or App Store setup; there is no iPhone download yet.</p>
+      <p>Supported platforms: Windows, macOS, and Android phones. iPhone and iPad are not supported.</p>
     </section>
     <aside class="help" aria-label="Installation notes">
       <p><strong>Installation notes.</strong> The Windows app is unsigned, so Windows may show a reputation warning. Only run downloads you trust. If prompted for a missing browser runtime, install <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">Microsoft WebView2</a>.</p>

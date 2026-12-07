@@ -1,5 +1,5 @@
 import {chromium} from 'playwright-core';
-import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {readFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 
 const root=process.cwd(),svg=await readFile(path.join(root,'web','icon.svg'),'utf8');
@@ -17,7 +17,4 @@ try{
   for(const name of ['ic_launcher','ic_launcher_round'])await render(size,path.join(folder,name+'.png'));
   await render(Math.round(size*2.25),path.join(folder,'ic_launcher_foreground.png'));
  }
- const folder=path.join(root,'mobile','ios','Freezlit','Assets.xcassets','AppIcon.appiconset');
- await render(1024,path.join(folder,'AppIcon.png'));
- await writeFile(path.join(folder,'Contents.json'),JSON.stringify({images:[{filename:'AppIcon.png',idiom:'universal',platform:'ios',size:'1024x1024'}],info:{author:'xcode',version:1}},null,2));
 }finally{await browser.close()}

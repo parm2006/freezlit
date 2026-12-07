@@ -1,24 +1,23 @@
-# Installed mobile apps
+# Installed Android app
 
-The mobile editions are native Android and iOS applications using Capacitor
+The Android edition is a native application using Capacitor
 to reuse the existing Freezlit study interface. All HTML/CSS/JavaScript ships
-inside the app. There is no hosted app URL in the native configuration, and
-no service worker or IndexedDB storage in these builds.
+inside the app. Windows and macOS have separate desktop apps; iOS is not supported.
+There is no hosted app URL in the native configuration, and
+no service worker or IndexedDB storage in this build.
 
 Cards, images, progress, and drafts save to private app-owned files:
 
 - Android: `files/Freezlit/library.json`, written with Android AtomicFile.
-- iOS: `Library/Application Support/Freezlit/library.json`, using the existing
-  native Mac LibraryStore with atomic writes and private file permissions.
 
-Both retain the preceding saved library and reject stale saves. Images are
+The app retains the preceding saved library and rejects stale saves. Images are
 deduplicated inside the portable JSON format. Existing Windows/Mac JSON
 exports can be imported through the system file picker. Export opens the
 native save picker; speech uses the system speech engine. The 100 MB library
 limit and 8 MB image limit still apply. System speech voices may need a
 download before working offline.
 
-Deleting Safari/Chrome website data does not remove the native library.
+Deleting Chrome website data does not remove the native library.
 Uninstalling the app or clearing its app data can remove it, as with other
 installed apps. Keep exported backups. There is no automatic device sync.
 
@@ -46,7 +45,7 @@ identity. A public APK needs a persistent release key, higher version codes
 for updates, and native device checks. Never commit signing keys/passwords.
 Keep the same app ID and release signing identity so updates preserve data.
 
-`Installed mobile apps` in GitHub Actions builds the APK and runs native
+`Installed Android app` in GitHub Actions builds the APK and runs native
 storage and WebView bridge tests in an Android emulator with Wi-Fi and mobile
 data disabled. The tests exercise first boot from bundled files, card flips,
 image edits, saves, rejected writes, and activity recreation. Download the
@@ -64,33 +63,9 @@ Windows account. Publishing only the signed APK and checksum does not
 publish the private key. Subsequent releases must reuse that key and
 increment Android's `versionCode`.
 
-## iPhone / iPad
-
-Requires iOS 16+ on the device, and a Mac with Xcode 26+, Node.js 22+, and XcodeGen to build. Capacitor is pinned
-to 8.6.3 through Swift Package Manager.
-
-```sh
-npm ci
-npm run build:mobile
-xcodegen generate --spec mobile/ios/project.yml
-open mobile/ios/Freezlit.xcodeproj
-```
-
-Choose an iPhone simulator and run the Freezlit scheme. The project reuses
-the same native storage tests as the Mac edition and runs the shared native
-mobile smoke script inside WKWebView. CI also builds an unsigned device app.
-
-The [native workflow](https://github.com/parm2006/freezlit/actions/runs/47728420090)
-passed Android offline instrumentation tests, all nine iOS native/simulator
-tests, and the unsigned iPhone device build. These checks used an Android
-API 35 emulator and the hosted iPhone simulator, not physical phones.
-
-An unsigned app is not an installable public iPhone download. For a physical
-device, select the owner's Apple development team and configure signing.
-For public users, configure Apple Developer Program signing and App Store
-Connect, then upload a signed archive for TestFlight/App Store review. Those
-account/signing steps are not supplied by GitHub Pages. No store acceptance
-is implied by simulator tests or an unsigned device build.
+The [native Android workflow](https://github.com/parm2006/freezlit/actions/runs/47728420090)
+passed offline instrumentation tests and the release build on an API 35 emulator.
+These checks do not establish installation or behavior on physical phones.
 
 ## Icons and retained browser edition
 
