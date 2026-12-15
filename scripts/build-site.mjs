@@ -7,7 +7,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const target=path.join(root,'dist','site');
 await mkdir(target,{recursive:true});
 await cp(path.join(root,'dist','pwa'),path.join(target,'app'),{recursive:true});
-for(const file of ['index.html','site.css'])await copyFile(path.join(root,'site',file),path.join(target,file));
+for(const file of ['index.html','site.css','robots.txt','sitemap.xml'])await copyFile(path.join(root,'site',file),path.join(target,file));
 await copyFile(path.join(root,'web','icon.svg'),path.join(target,'icon.svg'));
 await writeFile(path.join(target,'.nojekyll'),'');
 const html=await readFile(path.join(target,'index.html'),'utf8');
