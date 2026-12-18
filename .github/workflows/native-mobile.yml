@@ -48,9 +48,28 @@ jobs:
             adb shell svc wifi disable
             adb shell svc data disable
             cd mobile/android && ./gradlew :app:connectedDebugAndroidTest
-      - name: Build the Android release for local signing
-        run: ./gradlew :app:assembleRelease
+      - name: Build Android release APK (signed when CI secrets are configured)
         working-directory: mobile/android
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          FREEZLIT_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_B64" ] && [ -n "$FREEZLIT_ANDROID_KEYSTORE_PASSWORD" ]; then
+            KEYSTORE_FILE="$RUNNER_TEMP/freezlit-release.p12"
+            printf '%s' "$ANDROID_KEYSTORE_B64" | base64 -d > "$KEYSTORE_FILE"
+            chmod 600 "$KEYSTORE_FILE"
+            export FREEZLIT_ANDROID_KEYSTORE="$KEYSTORE_FILE"
+            ./gradlew :app:assembleRelease
+            APK="app/build/outputs/apk/release/app-release.apk"
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK"
+            cp "$APK" app/build/outputs/apk/release/Freezlit-Android.apk
+            (cd app/build/outputs/apk/release && sha256sum Freezlit-Android.apk > SHA256SUMS-Android.txt)
+          else
+            ./gradlew :app:assembleRelease
+          fi
+      - name: Remove temporary signing keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/freezlit-release.p12"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,5 +77,6 @@ jobs:
           path: |
             mobile/android/app/build/outputs/apk/debug/*.apk
             mobile/android/app/build/outputs/apk/release/*.apk
+            mobile/android/app/build/outputs/apk/release/SHA256SUMS-Android.txt
             mobile/android/app/build/reports/androidTests/
             mobile/android/app/build/outputs/androidTest-results/

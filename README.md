@@ -26,9 +26,11 @@ Supported platforms are Windows, macOS, and Android phones. iPhone/iPad and Linu
 
 Libraries are independent on each device. Use JSON export/import to transfer cards, images, and progress; automatic sync is not included.
 
-## New in 1.5.5
+## New in 1.6.0
 
-Learn shows **X / Y mastered** across all available cards in your selected deck. Each card counts once after two consecutive recalls in the session, and the count stays as rounds repeat. Learn continues without a completion screen, due-date gates, daily caps, or switching you into another mode.
+- **FSRS-5 spaced repetition:** Spaced review now uses the FSRS-5 scientific scheduler (seamlessly migrating existing cards) and serves overdue cards with the lowest predicted retrievability first.
+- **Adaptive Learn:** Learn now tracks response time, answer closeness (edit distance), and prior history to drill weak or hesitant cards more often while slowly integrating new cards as active cards solidify.
+- **Anki `.apkg` import:** Import Anki deck packages (basic & cloze cards, tags, and embedded images) directly from **Import cards → Open a file** on Windows.
 
 ## Import cards
 
@@ -47,13 +49,13 @@ Bitmap and embedded clipboard images are supported. An unreadable paste leaves t
 Study has no daily new-card or review caps.
 
 - **Flashcards:** flip, shuffle, autoplay, listen, star, and choose either card direction.
-- **Spaced review:** Again / Hard / Good / Easy, preview intervals, bury, suspend, and independent forward/reverse progress.
-- **Learn:** repeating rounds of choices and written recall; each card must be recalled twice. Misses return, and the next round starts automatically.
+- **Spaced review:** FSRS-5 spaced repetition with Again / Hard / Good / Easy ratings, lowest-retrievability-first ordering, preview intervals, bury, suspend, and independent forward/reverse progress.
+- **Learn:** adaptive study engine that estimates each card's strength from response time, answer closeness (edit distance), and prior history; drills weak cards more frequently, slowly integrates new cards as you solidify current ones, and interleaves spaced retention checks.
 - **Write and Spell:** typed answers, correction, retry missed cards; Spell uses available system voices.
 - **Test:** request an exact question count, including more questions than the deck has cards; multiple choice, written, true/false, and matching questions; grade, accept your own answer, and practice mistakes. Larger tests repeat cards in shuffled cycles.
 - **Games:** timed Match, Falling words, Quick quiz, quiz Blocks, match-three Charms, and shared-device Pass & play.
 - **Authoring:** text and images on both sides, optional additional prompt information, notes, tags, stars, generated cloze cards, and rectangular image occlusion cards.
-- **Portability:** CSV/TSV/TXT import, Quizlet tab-separated paste, and JSON export/import including images and progress.
+- **Portability:** Anki `.apkg` import (cards, cloze notes, tags, and embedded images in the Windows app), CSV/TSV/TXT import, Quizlet tab-separated paste, and JSON export/import including images and progress.
 
 To make a deck, use the **+** beside Your library. Images can be added independently to either side. In the editor, the cloze tool generates cards from a passage such as `The {{mitochondria}} produce {{ATP}}.` The image occlusion tool lets you drag a rectangle over a diagram label and type its answer.
 
@@ -67,7 +69,7 @@ The Windows application binds only to your computer's loopback interface and che
 
 ## Scope
 
-Freezlit implements local study features; it does not cover full Quizlet/Anki parity. Scheduling is **SM-2-inspired**, with 1-minute and 10-minute learning steps; it is not FSRS. Games are local variants, particularly quiz Blocks and Charms. Pass & play uses one computer; network classroom play is not included. No Anki APKG import, synchronization, add-ons, arbitrary card templates, AI services, or hosted discovery. Cloze and rectangle masks generate ordinary cards rather than Anki-native notes. [FEATURES.md](FEATURES.md) records official references and coverage limits. No proprietary app was decompiled.
+Freezlit implements local study features; it does not cover full Quizlet/Anki parity. Spaced review uses **FSRS-5** default parameters (without per-user parameter optimization) with 1-minute and 10-minute learning steps. Games are local variants, particularly quiz Blocks and Charms. Pass & play uses one computer; network classroom play is not included. Anki `.apkg` import supports standard `collection.anki2`/`collection.anki21` decks, cloze notes, tags, and embedded images (Anki `.apkg` export, `collection.anki21b` without zstandard, synchronization, add-ons, arbitrary card templates, AI services, and hosted discovery are not included). Cloze and rectangle masks generate ordinary cards rather than Anki-native notes. [FEATURES.md](FEATURES.md) records official references and coverage limits. No proprietary app was decompiled.
 
 ## Run from source
 

@@ -5,22 +5,24 @@ async function test(name, fn) { try {await fn();passed++;console.log('PASS '+nam
 const now=new Date(2026,9,14,12).getTime();
 const card=(id,extra={})=>({id,term:'Term '+id,definition:'Answer '+id,schedule:{},...extra});
 const lib=(extra={},cExtra={})=>({version:1,settings:{},history:[],records:{},decks:[{id:'deck',title:'Deck',cards:[card('one',cExtra)]}],...extra});
-await test('Good learns for ten minutes, then graduates after next recall',()=>{
- const first=E.schedule({},3,now); assert.equal(first.state,'learning');assert.equal(first.due,now+600000);
- const next=E.schedule(first,3,first.due);assert.equal(next.state,'review');assert.equal(next.interval,1);assert.equal(next.due,first.due+E.DAY);
+await test('Good learns for ten minutes, then graduates with FSRS-5 interval',()=>{
+ const first=E.schedule({},3,now); assert.equal(first.state,'learning');assert.equal(first.due,now+600000);assert.equal(first.scheduler,'fsrs5');assert.ok(first.stability>0);assert.ok(first.difficulty>=1&&first.difficulty<=10);
+ const next=E.schedule(first,3,first.due);assert.equal(next.state,'review');assert.ok(next.interval>=1);assert.equal(next.due,first.due+next.interval*E.DAY);
 });
 await test('Again returns in a minute and increments lapse after review',()=>{
- const old={state:'review',reps:5,lapses:0,interval:10,ease:2.5};const next=E.schedule(old,1,now);
- assert.equal(next.due,now+60000);assert.equal(next.state,'learning');assert.equal(next.lapses,1);assert.equal(old.lapses,0);
+ const old={state:'review',reps:5,lapses:0,interval:10,ease:2.5,stability:10,difficulty:5,lastReview:now-10*E.DAY};const next=E.schedule(old,1,now);
+ assert.equal(next.due,now+60000);assert.equal(next.state,'relearning');assert.equal(next.lapses,1);assert.equal(old.lapses,0);assert.ok(next.stability<old.stability);assert.ok(next.difficulty>old.difficulty);
 });
 await test('Easy graduation clears a stale learning step before the next Good',()=>{
- const again=E.schedule({state:'review',reps:4,lapses:0,interval:4,ease:2.5,step:0},1,now);
- const easy=E.schedule(again,4,again.due);const good=E.schedule(easy,3,easy.due);
- assert.equal(easy.state,'review');assert.equal(easy.step,undefined);assert.equal(good.state,'review');assert.equal(good.interval,10);
+ const again=E.schedule({state:'review',reps:4,lapses:0,interval:4,ease:2.5,step:0,lastReview:now-4*E.DAY},1,now);
+ const easy=E.schedule(again,4,again.due);const good=E.schedule(easy,3,easy.due+easy.interval*E.DAY);
+ assert.equal(easy.state,'review');assert.equal(easy.step,undefined);assert.equal(good.state,'review');assert.ok(good.interval>easy.interval);
 });
-await test('Review success lengthens interval; ease has a floor',()=>{
- assert.equal(E.schedule({state:'review',interval:10,ease:2.5},3,now).interval,25);
- assert.equal(E.schedule({ease:1.3},1,now).ease,1.3);assert.throws(()=>E.schedule({},0,now));
+await test('FSRS-5 review success lengthens interval and respects difficulty/rating ordering',()=>{
+ const base={state:'review',interval:10,stability:10,difficulty:5,ease:2.5,reps:3,lapses:0,lastReview:now-10*E.DAY};
+ const hard=E.schedule(base,2,now),good=E.schedule(base,3,now),easy=E.schedule(base,4,now);
+ assert.ok(hard.interval>=base.interval&&good.interval>hard.interval&&easy.interval>good.interval);
+ assert.ok(E.schedule({ease:1.3},1,now).ease>=1.3);assert.throws(()=>E.schedule({},0,now));
 });
 await test('Directions have independent due state and media orientation',()=>{
  const c=card('a',{termImage:'term.png',definitionImage:'definition.png',schedule:{forward:E.schedule({},4,now)}});
@@ -28,9 +30,9 @@ await test('Directions have independent due state and media orientation',()=>{
  assert.equal(E.queue([c],'reverse',now).length,1);
  assert.deepEqual(E.face(c,'reverse'),{prompt:c.definition,answer:c.term,promptImage:'definition.png',answerImage:'term.png'});
 });
-await test('Due queue sorts overdue cards and excludes suspension/bury/future',()=>{
- const due=(id,t,extra={})=>card(id,{schedule:{forward:{state:'review',due:t}},...extra});
- assert.deepEqual(E.queue([due('later',now-1),due('first',now-100),due('future',now+1),due('buried',now-2,{buriedUntil:now+100}),due('suspended',now-3,{suspended:true})],'forward',now).map(c=>c.id),['first','later']);
+await test('Due queue sorts lowest retrievability / overdue cards first and excludes suspension/bury/future',()=>{
+ const due=(id,t,extra={})=>card(id,{schedule:{forward:{state:'review',due:t,interval:5,stability:5,lastReview:t-5*E.DAY}},...extra});
+ assert.deepEqual(E.queue([due('later',now-1),due('first',now-100*E.DAY),due('future',now+1),due('buried',now-2,{buriedUntil:now+100}),due('suspended',now-3,{suspended:true})],'forward',now).map(c=>c.id),['first','later']);
 });
 await test('All new and due cards are available beyond the old daily caps',()=>{
  const fresh=Array.from({length:250},(_,i)=>card('new-'+i));
@@ -111,9 +113,9 @@ await test('Image-only answers cannot become empty auto-graded test questions',(
  const reverse=E.makeTest([image],'reverse',['written'],1);assert.ok(reverse[0].promptImage);assert.equal(reverse[0].answer,'Term image');
 });
 await test('Repeated Easy ratings cannot produce unbounded review intervals',()=>{
- let state={state:'review',interval:E.MAX_INTERVAL,ease:99,reps:100,lapses:0};
+ let state={state:'review',interval:E.MAX_INTERVAL,stability:E.MAX_INTERVAL,difficulty:1,ease:3.2,reps:100,lapses:0,lastReview:now-E.MAX_INTERVAL*E.DAY};
  for(let i=0;i<10;i++)state=E.schedule(state,4,now);
- assert.equal(state.interval,E.MAX_INTERVAL);assert.equal(state.ease,100);assert.equal(state.due,now+E.MAX_INTERVAL*E.DAY);
+ assert.equal(state.interval,E.MAX_INTERVAL);assert.ok(state.ease>=1.3&&state.ease<=100);assert.equal(state.due,now+E.MAX_INTERVAL*E.DAY);
 });
 await test('Quoted CSV handles escaped quote, embedded comma/newline and BOM',()=>{
  assert.deepEqual(E.parseDelimited('\uFEFF"front, part","line 1\nline 2"\r\n"say ""hello""",answer',','),[['front, part','line 1\nline 2'],['say "hello"','answer']]);

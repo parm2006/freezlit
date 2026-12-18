@@ -19,6 +19,7 @@ import sqlite3
 import mimetypes
 import re
 from media_store import IncrementalStore, store_image, image_file
+from apkg_import import parse_apkg
 
 MAX_BYTES = 100 * 1024 * 1024
 STORE_LOCK = threading.Lock()
@@ -278,6 +279,39 @@ class FreezlitHandler(BaseHTTPRequestHandler):
 
     def do_HEAD(self):
         self.do_GET()
+
+    def do_POST(self):
+        if not self.allowed(require_origin=True):
+            return
+        route = urlsplit(self.path).path
+        if route != "/api/import/apkg":
+            self.error(404, "Unknown API endpoint.")
+            return
+        lengths = self.headers.get_all("Content-Length", [])
+        if self.headers.get("Transfer-Encoding") or len(lengths) != 1:
+            self.error(400, "A single Content-Length is required.")
+            return
+        try:
+            length = int(lengths[0])
+        except ValueError:
+            self.error(400, "Invalid Content-Length.")
+            return
+        if not 0 < length <= MAX_BYTES:
+            self.error(413, "Anki package must be smaller than 100 MB.")
+            return
+        try:
+            self.connection.settimeout(60)
+            raw = self.rfile.read(length)
+            if len(raw) != length:
+                raise ValueError("Incomplete request body.")
+            raw_name = unquote(self.headers.get("X-Freezlit-Filename", "")).strip()
+            fallback = Path(raw_name).stem if raw_name else "Imported Anki deck"
+            library = parse_apkg(raw, fallback_title=fallback)
+            self.respond(200, library)
+        except ValueError as exc:
+            self.error(400, str(exc))
+        except (OSError, TimeoutError, sqlite3.Error):
+            self.error(500, "Could not import that Anki package.")
 
     def do_PUT(self):
         if not self.allowed(require_origin=True):

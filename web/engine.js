@@ -1,7 +1,7 @@
 import {isImagePointer} from './media.js';
+import {DAY,MAX_INTERVAL,scheduleFsrs,cardRetrievability,retrievability} from './fsrs.js';
 export const uid=()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)+Date.now();
-export const DAY=86400000;
-export const MAX_INTERVAL=36500;
+export {DAY,MAX_INTERVAL,cardRetrievability,retrievability};
 export const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 export const normalize=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'').replace(/[.,!?;:]/g,(c,i,v)=>/\d/.test(v[i-1]||'')||/\d/.test(v[i+1]||'')?c:'');
 export function correct(input,answer,strict=false){return String(answer).split('|').some(a=>strict?String(input).trim()===a.trim():normalize(a)===normalize(input))}
@@ -24,22 +24,18 @@ export function validImage(value){
  for(let i=0;i<body.length-padding;i++){const c=body.charCodeAt(i);if(!(c>=65&&c<=90||c>=97&&c<=122||c>=48&&c<=57||c===43||c===47))return false}
  return true;
 }
-export function schedule(old={},rating,now=Date.now()){
- const s={ease:2.5,interval:0,reps:0,lapses:0,state:'new',...old};
- if(rating===1){s.lapses+=s.reps>0?1:0;s.interval=0;s.state='learning';s.step=0;s.due=now+60000;s.ease=Math.max(1.3,s.ease-.2)}
- else if(rating===2){s.interval=s.state==='review'?Math.max(1,Math.round(s.interval*1.2)):0;s.due=now+(s.interval?s.interval*DAY:600000);s.ease=Math.max(1.3,s.ease-.15);s.state=s.interval?'review':'learning'}
- else if(rating===3){if(s.state==='new'||s.state==='learning'&&s.step===0){s.step=1;s.state='learning';s.interval=0;s.due=now+600000}else{s.interval=s.state==='learning'?1:Math.max(1,Math.round(s.interval*s.ease));s.state='review';delete s.step;s.due=now+s.interval*DAY}}
- else if(rating===4){s.interval=s.state==='review'?Math.max(4,Math.round(s.interval*s.ease*1.3)):4;s.ease+=.15;s.state='review';delete s.step;s.due=now+s.interval*DAY}
- else throw Error('Invalid rating');
- s.ease=Math.min(100,s.ease);s.interval=Math.min(MAX_INTERVAL,s.interval);if(s.interval)s.due=now+s.interval*DAY;
- s.reps++;s.lastReview=now;return s;
+export function schedule(old={},rating,now=Date.now(),retention){
+ return scheduleFsrs(old,rating,now,retention);
 }
 export function intervalLabel(s,now=Date.now()){const minutes=Math.round((s.due-now)/60000);return minutes<60?`${minutes} min`:minutes<1440?`${Math.round(minutes/60)} hr`:`${Math.round(minutes/1440)} days`}
 export function queue(cards,direction,now=Date.now()){
  const candidates=cards.filter(c=>!c.suspended&&(!c.buriedUntil||c.buriedUntil<=now));
- const due=candidates.filter(c=>c.schedule?.[direction]?.due<=now).sort((a,b)=>a.schedule[direction].due-b.schedule[direction].due);
- const learning=due.filter(c=>c.schedule[direction].state==='learning'||c.schedule[direction].state==='relearning');
- const reviews=due.filter(c=>!learning.includes(c));
+ const due=candidates.filter(c=>c.schedule?.[direction]?.due<=now);
+ const learning=due.filter(c=>c.schedule[direction].state==='learning'||c.schedule[direction].state==='relearning').sort((a,b)=>a.schedule[direction].due-b.schedule[direction].due);
+ const reviews=due.filter(c=>!learning.includes(c)).sort((a,b)=>{
+  const diff=cardRetrievability(a.schedule[direction],now)-cardRetrievability(b.schedule[direction],now);
+  return Math.abs(diff)>1e-6?diff:a.schedule[direction].due-b.schedule[direction].due;
+ });
  const fresh=candidates.filter(c=>!c.schedule?.[direction]);return [...learning,...reviews,...fresh];
 }
 export function makeTest(cards,direction,types,count){
@@ -83,7 +79,7 @@ export function validateLibrary(value){
  delete value.settings.newLimit;delete value.settings.reviewLimit;
  if(value.history===undefined)value.history=[];
  if(!Array.isArray(value.history)||value.history.length>1000000)throw Error('Review history must be an array of at most one million entries.');
- for(const h of value.history){if(!object(h)||!timestamp(h.at)||!id(h.cardId)||!id(h.deckId)||!['forward','reverse'].includes(h.direction)||typeof h.source!=='string'||h.wasNew!==undefined&&typeof h.wasNew!=='boolean'||h.ok!==undefined&&typeof h.ok!=='boolean'||h.rating!==undefined&&!integer(h.rating,1,4))throw Error('Review history contains an invalid entry.');}
+ for(const h of value.history){if(!object(h)||!timestamp(h.at)||!id(h.cardId)||!id(h.deckId)||!['forward','reverse'].includes(h.direction)||typeof h.source!=='string'||h.wasNew!==undefined&&typeof h.wasNew!=='boolean'||h.ok!==undefined&&typeof h.ok!=='boolean'||h.rating!==undefined&&!integer(h.rating,1,4)||h.responseMs!==undefined&&!number(h.responseMs,0,1e7)||h.errorSeverity!==undefined&&!number(h.errorSeverity,0,1))throw Error('Review history contains an invalid entry.');}
  if(value.records===undefined)value.records={};
  const score=v=>number(v,-1e12,1e12)||typeof v==='string'&&/^-?\d+(?:\.\d+)?(?:s| points)$/.test(v)&&number(parseFloat(v),v.endsWith(' points')?-1e12:0,1e12);
  if(!object(value.records)||Object.values(value.records).some(v=>!score(v)))throw Error('Game records must contain finite scores or nonnegative times.');
@@ -110,7 +106,7 @@ export function validateLibrary(value){
    if(c.schedule===undefined)c.schedule={};
    if(!object(c.schedule)||Object.keys(c.schedule).some(k=>!['forward','reverse'].includes(k)))throw Error('A card has invalid review directions.');
    for(const s of Object.values(c.schedule)){
-    if(!object(s)||!['new','learning','review','relearning'].includes(s.state)||!timestamp(s.due)||!number(s.interval,0,MAX_INTERVAL)||!number(s.ease,1.3,100)||!integer(s.reps,0,1e9)||!integer(s.lapses,0,1e9)||s.step!==undefined&&!integer(s.step,0,1)||s.lastReview!==undefined&&!timestamp(s.lastReview))throw Error('A card has invalid review scheduling data.');
+    if(!object(s)||!['new','learning','review','relearning'].includes(s.state)||!timestamp(s.due)||!number(s.interval,0,MAX_INTERVAL)||!number(s.ease,1.3,100)||!integer(s.reps,0,1e9)||!integer(s.lapses,0,1e9)||s.step!==undefined&&!integer(s.step,0,1)||s.lastReview!==undefined&&!timestamp(s.lastReview)||s.stability!==undefined&&!number(s.stability,0.01,MAX_INTERVAL)||s.difficulty!==undefined&&!number(s.difficulty,1,10)||s.scheduler!==undefined&&!['fsrs5','sm2'].includes(s.scheduler))throw Error('A card has invalid review scheduling data.');
    }
   }
  }
