@@ -3,97 +3,213 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#236349">
-  <meta name="description" content="Download Freezlit, a free offline-first study app for Windows, macOS, and Android with flashcards, spaced review, practice tests, and zero tracking.">
+  <meta name="google-site-verification" content="AiB6LEmytm2HuwIow7iiQG_7K6pFsRf2hGeuXiLvHd8">
+  <meta name="theme-color" content="#0a6b50">
+  <meta name="description" content="Download Freezlit v1.6.0 — free, offline-first flashcards with FSRS-5 spaced repetition, adaptive Learn, Anki .apkg import, and 12 study modes for Windows, macOS, and Android.">
   <link rel="canonical" href="https://parm2006.github.io/freezlit/">
-  <title>Freezlit — Free Offline Flashcards &amp; Spaced Repetition Study App</title>
+  <title>Freezlit — Free Offline Flashcards, FSRS-5 &amp; Study Modes</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Freezlit">
   <meta property="og:url" content="https://parm2006.github.io/freezlit/">
-  <meta property="og:title" content="Freezlit — Free Offline Flashcards &amp; Spaced Repetition Study App">
-  <meta property="og:description" content="Free, offline-first study app for Windows, macOS, and Android with flashcards, spaced repetition, practice tests, and zero tracking.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Freezlit — Free Offline Flashcards &amp; Spaced Repetition Study App">
-  <meta name="twitter:description" content="Free, offline-first study app for Windows, macOS, and Android with flashcards, spaced repetition, practice tests, and zero tracking.">
+  <meta property="og:title" content="Freezlit — Free Offline Flashcards, FSRS-5 &amp; Study Modes">
+  <meta property="og:description" content="Offline-first flashcards with FSRS-5 scheduling, adaptive Learn, Anki .apkg import, and zero accounts or subscriptions.">
+  <meta property="og:image" content="https://parm2006.github.io/freezlit/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Freezlit — Free Offline Flashcards, FSRS-5 &amp; Study Modes">
+  <meta name="twitter:description" content="Offline-first flashcards with FSRS-5 scheduling, adaptive Learn, Anki .apkg import, and zero accounts or subscriptions.">
+  <meta name="twitter:image" content="https://parm2006.github.io/freezlit/og-image.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Freezlit",
-      "url": "https://parm2006.github.io/freezlit/",
-      "downloadUrl": "https://github.com/parm2006/freezlit/releases/latest/download/FreezlitSetup.exe",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Windows, macOS, Android",
-      "license": "https://opensource.org/licenses/MIT",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "description": "Free, offline-first study app for flashcards, spaced repetition, practice tests, and study games. Your cards and progress stay on your device.",
-      "author": {
-        "@type": "Person",
-        "name": "Parth Mohnot",
-        "url": "https://parthmohnot.dev/"
-      },
-      "codeRepository": "https://github.com/parm2006/freezlit"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://parm2006.github.io/freezlit/#website",
+          "name": "Freezlit",
+          "url": "https://parm2006.github.io/freezlit/",
+          "description": "Free, offline-first study app with FSRS-5 spaced repetition, adaptive Learn, and Anki .apkg import."
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://parm2006.github.io/freezlit/#software",
+          "name": "Freezlit",
+          "url": "https://parm2006.github.io/freezlit/",
+          "downloadUrl": "https://github.com/parm2006/freezlit/releases/latest/download/FreezlitSetup.exe",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Windows 10, Windows 11, macOS 13+, Android 7.0+",
+          "softwareVersion": "1.6.0",
+          "license": "https://opensource.org/licenses/MIT",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "description": "Free, offline-first flashcards and spaced repetition app featuring FSRS-5 scheduling, adaptive Learn, Anki .apkg import, and 12 local study modes.",
+          "screenshot": "https://parm2006.github.io/freezlit/assets/freezlit-app.png",
+          "author": { "@type": "Person", "name": "Parth Mohnot", "url": "https://parthmohnot.dev/" },
+          "codeRepository": "https://github.com/parm2006/freezlit"
+        }
+      ]
     }
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="brand" href="./" aria-label="Freezlit home"><img src="icon.svg" alt="" width="36" height="36">freezlit<span>.</span></a>
-    <a class="source" href="https://github.com/parm2006/freezlit">View on GitHub</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Freezlit home"><img src="icon.svg" alt="" width="32" height="32">freezlit<span>.</span></a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-hide" href="#features">Features</a>
+        <a class="nav-hide" href="guides/">Guides</a>
+        <a href="./app/">Open web app</a>
+        <a class="nav-source" href="https://github.com/parm2006/freezlit">GitHub</a>
+      </nav>
+    </div>
   </header>
+
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="title">
-      <div class="intro">
-        <p class="eyebrow">YOUR CARDS. YOUR PACE.</p>
-        <h1 id="title">A study space<br>of your own.</h1>
-        <p class="description">Make flashcards, practice what you know, and come back stronger. Freezlit keeps your cards, images, and progress on your device.</p>
-        <a id="download" class="button primary" href="https://github.com/parm2006/freezlit/releases/latest/download/FreezlitSetup.exe">Download for Windows <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></a>
-        <p class="download-note">Latest release · Windows 10/11 · 64-bit</p>
-        <a class="button primary" href="https://github.com/parm2006/freezlit/releases/download/mac-preview-1/Freezlit-macOS.dmg">Download for Mac</a>
-        <p class="download-note">macOS 13+ · Intel &amp; Apple Silicon · DMG preview</p>
-        <p class="alternative">Also available for <a href="#mobile">Android phones</a>.</p>
-      </div>
-      <div class="preview" aria-label="Example Freezlit flashcard">
-        <div class="preview-top"><span>Active Recall</span><span>1 / 8</span></div>
-        <div class="flashcard">
-          <span class="card-label">A LITTLE PRACTICE, EVERY DAY</span>
-          <p>What is active recall?</p>
-          <p class="card-answer">Retrieving what you know<br>from memory.</p>
-          <span class="card-footer">Flashcards · Spaced review · Practice tests</span>
+      <div>
+        <h1 id="title">Offline flashcards, spaced review, and practice tests.</h1>
+        <p class="description">Freezlit v1.6.0 keeps every deck, image, and review schedule on your device. No account, no paywall, no daily review caps, and no telemetry.</p>
+        <div class="cta-row">
+          <a id="download" class="button primary" href="https://github.com/parm2006/freezlit/releases/latest/download/FreezlitSetup.exe">Download for Windows</a>
+          <a class="button secondary" href="./app/">Launch web app</a>
         </div>
-        <p class="preview-note">A familiar way to learn. A library that stays yours.</p>
+        <div class="platform-links">
+          <span>Also available:</span>
+          <a href="#mac">Download for Mac</a>
+          <a href="#mobile">Android phones</a>
+          <a href="https://github.com/parm2006/freezlit/releases/latest">Release notes (v1.6.0)</a>
+        </div>
+      </div>
+      <figure class="app-shot">
+        <img src="assets/freezlit-app.png" width="1200" height="760" alt="Freezlit offline study interface showing deck organization and study modes">
+        <figcaption>Actual Freezlit web and desktop interface running locally with starter decks.</figcaption>
+      </figure>
+    </section>
+
+    <div class="spec-strip" aria-label="Key specifications">
+      <div class="spec-item"><strong>FSRS-5 scheduling</strong><span>Independent forward &amp; reverse intervals</span></div>
+      <div class="spec-item"><strong>12 study modes</strong><span>Flashcards, Learn, Write, Test &amp; games</span></div>
+      <div class="spec-item"><strong>Anki .apkg import</strong><span>Basic &amp; cloze notes on Windows</span></div>
+      <div class="spec-item"><strong>MIT &amp; local-first</strong><span>Zero accounts, ads, or cloud tracking</span></div>
+    </div>
+
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title">Built for active recall without subscriptions</h2>
+        <p>Every study mode works offline from the moment you open a deck. Export JSON backups or plain CSV/TSV anytime.</p>
+      </div>
+      <div class="feature-split">
+        <div class="feature-main">
+          <h3>Twelve local modes from one deck</h3>
+          <p>Switch between quick recognition, typed recall, timed quizzes, and pass-and-play review without hitting a paywall or creating an account.</p>
+          <ul class="mode-list" aria-label="Study modes">
+            <li>Flashcards</li>
+            <li>Spaced review (FSRS-5)</li>
+            <li>Adaptive Learn</li>
+            <li>Write</li>
+            <li>Spell</li>
+            <li>Test</li>
+            <li>Match</li>
+            <li>Falling words</li>
+            <li>Quick quiz</li>
+            <li>Blocks</li>
+            <li>Charms</li>
+            <li>Pass &amp; play</li>
+          </ul>
+        </div>
+        <div class="feature-stack">
+          <article class="feature-note">
+            <h3>Adaptive Learn engine</h3>
+            <p>Tracks response time (scaled by answer length), normalized Levenshtein edit distance, and miss history in a 5-card working window before introducing new items.</p>
+          </article>
+          <article class="feature-note">
+            <h3>Cloze blanks &amp; image occlusion</h3>
+            <p>Wrap answers in <code>{{double braces}}</code> for fill-in-the-blank cards, or drag a rectangle mask over any diagram to hide labels on the card front.</p>
+          </article>
+        </div>
       </div>
     </section>
-    <div class="benefits" aria-label="Freezlit features"><span>Free, without a subscription</span><span>No account needed</span><span>Local cards &amp; progress</span></div>
-    <section class="install" aria-labelledby="install-title">
-      <div><p class="eyebrow">GET STARTED</p><h2 id="install-title">Ready in a few clicks.</h2><p>Python is included. No separate Python installation is needed.</p></div>
+
+    <section class="section install" aria-labelledby="install-title">
+      <div class="install-copy">
+        <h2 id="install-title">Install in under a minute</h2>
+        <p>The Windows installer bundles Python and the desktop runtime, so there are no extra dependencies to configure.</p>
+      </div>
       <ol>
-        <li><strong>Download the installer.</strong><span>The button gets FreezlitSetup.exe from the latest published GitHub release.</span></li>
-        <li><strong>Run FreezlitSetup.exe.</strong><span>Close Freezlit first if you already have it installed. Your existing decks and progress are preserved.</span></li>
-        <li><strong>Open Freezlit and start studying.</strong><span>Use the Desktop or Start Menu shortcut. Make a deck or import your existing cards.</span></li>
+        <li><div><strong>Download FreezlitSetup.exe</strong><span>Grab the latest signed release asset directly from GitHub Releases.</span></div></li>
+        <li><div><strong>Run the installer</strong><span>Close Freezlit first if updating. Your existing decks, images, and FSRS-5 history stay untouched.</span></div></li>
+        <li><div><strong>Import or create a deck</strong><span>Start with a fresh deck, import a CSV/TSV list, or bring in an Anki <code>.apkg</code> package on Windows.</span></div></li>
       </ol>
     </section>
-    <section id="mobile" class="help" aria-labelledby="mobile-title">
-      <h2 id="mobile-title">An installed app for Android.</h2>
-      <p>Freezlit for Android bundles the study interface and saves libraries in the app’s own files. Studying does not need Wi-Fi or a browser tab.</p>
-      <a class="button primary" href="https://github.com/parm2006/freezlit/releases/download/android-preview-1/Freezlit-Android.apk">Download Android preview</a>
-      <p class="download-note">Android 7.0+ with updated System WebView · APK · Preview release</p>
-      <p>Download on your Android phone, open the APK, and allow installation from your browser or file manager if Android asks. Keep JSON backups; uninstalling or clearing app data can remove your library. <a href="https://github.com/parm2006/freezlit/releases/tag/android-preview-1">Preview notes &amp; checksums</a></p>
-      <p>Supported platforms: Windows, macOS, and Android phones. iPhone and iPad are not supported.</p>
+
+    <section id="mobile" class="section" aria-labelledby="mobile-title">
+      <div class="section-head">
+        <h2 id="mobile-title">An installed app for Android.</h2>
+        <p>Freezlit v1.6.0 ships a CI-signed Android APK and a macOS DMG preview alongside the Windows release.</p>
+      </div>
+      <div class="downloads-grid">
+        <article class="dl-card">
+          <h3>Android (signed APK)</h3>
+          <p>Bundles the full study interface locally on your phone. Studying needs no Wi-Fi or browser tab. Keep JSON backups before uninstalling or clearing app data.</p>
+          <a class="button primary" href="https://github.com/parm2006/freezlit/releases/latest/download/Freezlit-Android.apk">Download Android APK</a>
+          <p class="download-note">Android 7.0+ with updated System WebView · v1.6.0</p>
+        </article>
+        <article id="mac" class="dl-card">
+          <h3>macOS preview (DMG)</h3>
+          <p>Open the DMG and drag Freezlit to Applications. If macOS blocks the unsigned preview, go to System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway.</p>
+          <a class="button secondary" href="https://github.com/parm2006/freezlit/releases/download/mac-preview-1/Freezlit-macOS.dmg">Download for Mac</a>
+          <p class="download-note">macOS 13+ · Intel &amp; Apple Silicon · Preview build</p>
+        </article>
+      </div>
     </section>
-    <aside class="help" aria-label="Installation notes">
-      <p><strong>Mac:</strong> Open the DMG and drag Freezlit to Applications. If macOS blocks this trusted download, use System Settings → Privacy &amp; Security → Open Anyway.</p>
-      <p><strong>Installation notes.</strong> The Windows app is unsigned, so Windows may show a reputation warning. Only run downloads you trust. If prompted for a missing browser runtime, install <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">Microsoft WebView2</a>.</p>
-      <p>Already installed? Use the <strong>Update Freezlit</strong> shortcut. Need release notes or a different download? <a href="https://github.com/parm2006/freezlit/releases/latest">View the latest release</a>.</p>
-    </aside>
+
+    <section id="guides" class="section" aria-labelledby="guides-title">
+      <div class="section-head">
+        <h2 id="guides-title">Guides &amp; documentation</h2>
+        <p>Deep dives into importing decks, how scheduling works, and honest feature scope.</p>
+      </div>
+      <div class="guide-grid">
+        <a class="guide-card" href="guides/fsrs-spaced-repetition/">
+          <div>
+            <h3>FSRS-5 Spaced Repetition &amp; Adaptive Learn</h3>
+            <p>How Freezlit schedules Again/Hard/Good/Easy intervals independently for each direction, how the 5-card adaptive Learn window paces weak items, and what is not yet included (such as per-user FSRS optimization).</p>
+          </div>
+          <span class="guide-link">Read FSRS-5 guide &rarr;</span>
+        </a>
+        <a class="guide-card" href="guides/anki-import/">
+          <h3>Import Anki .apkg Decks on Windows</h3>
+          <p>Step-by-step instructions for bringing in basic notes, cloze cards, tags, and embedded images locally.</p>
+          <span class="guide-link">Open Anki import guide &rarr;</span>
+        </a>
+        <a class="guide-card" href="guides/quizlet-alternative/">
+          <h3>Free Offline Quizlet Alternative</h3>
+          <p>Side-by-side look at all 12 study modes, CSV/TSV exchange, and local-only storage with zero subscriptions.</p>
+          <span class="guide-link">Compare modes &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section help-notes" aria-label="Installation notes">
+      <p><strong>Windows SmartScreen note:</strong> Because the Windows installer is unsigned, Windows may display a reputation warning. Verify the SHA-256 hash in <code>SHA256SUMS-Windows.txt</code> on the release page. If prompted for a browser runtime, install <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">Microsoft WebView2</a>.</p>
+      <p><strong>Updates &amp; supported platforms:</strong> Use the built-in <strong>Update Freezlit</strong> shortcut to update Windows installations in place. Supported platforms: Windows, macOS, Android, and modern desktop/mobile browsers via <a href="./app/">/freezlit/app/</a>. Native iPhone and iPad apps are not supported.</p>
+    </section>
   </main>
-  <footer class="footer wrap"><span>Freezlit · Independently built by <a href="https://parthmohnot.dev/" target="_blank" rel="noopener noreferrer">Parth Mohnot</a>, MIT licensed.</span><a href="https://github.com/parm2006/freezlit">Source code</a></footer>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Freezlit v1.6.0 &middot; MIT licensed, built by <a href="https://parthmohnot.dev/">Parth Mohnot</a>.</span>
+      <nav aria-label="Links">
+        <a href="guides/">Guides</a>
+        <a href="./app/">Web app</a>
+        <a href="https://github.com/parm2006/freezlit">Source code</a>
+        <a href="https://parm2006.github.io/">All apps &amp; pages</a>
+        <a href="https://parthmohnot.dev/">Parth Mohnot</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

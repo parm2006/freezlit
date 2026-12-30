@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a6b50">
+  <meta name="description" content="How to import Anki .apkg flashcard decks with basic notes, cloze cards, tags, and embedded images into Freezlit on Windows.">
+  <link rel="canonical" href="https://parm2006.github.io/freezlit/guides/anki-import/">
+  <title>Import Anki .apkg Decks on Windows — Freezlit</title>
+  <link rel="icon" href="../../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Freezlit">
+  <meta property="og:url" content="https://parm2006.github.io/freezlit/guides/anki-import/">
+  <meta property="og:title" content="Import Anki .apkg Decks on Windows — Freezlit">
+  <meta property="og:description" content="Bring Anki basic notes, cloze cards, tags, and embedded images into Freezlit offline on Windows.">
+  <meta property="og:image" content="https://parm2006.github.io/freezlit/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Import an Anki .apkg deck into Freezlit",
+      "description": "Export a deck from Anki as .apkg and import its cards, tags, and embedded images into Freezlit on Windows.",
+      "step": [
+        { "@type": "HowToStep", "name": "Export from Anki", "text": "Open Anki, click the gear beside your deck, select Export, and choose Anki Deck Package (.apkg)." },
+        { "@type": "HowToStep", "name": "Open Freezlit for Windows", "text": "Launch Freezlit v1.6.0 on Windows 10/11 (apkg import uses the bundled Python apkg_import.py module)." },
+        { "@type": "HowToStep", "name": "Select the .apkg file", "text": "Choose Import and pick your exported .apkg file to bring in basic and cloze notes, tags, and images." }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../"><img src="../../icon.svg" alt="" width="32" height="32">freezlit<span>.</span></a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-hide" href="../../#features">Features</a>
+        <a href="../">Guides</a>
+        <a href="../../app/">Open web app</a>
+        <a class="nav-source" href="https://github.com/parm2006/freezlit">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="guide-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Freezlit</a><span>/</span><a href="../">Guides</a><span>/</span><span>Anki .apkg import</span></nav>
+        <h1>Import Anki .apkg decks into Freezlit on Windows</h1>
+        <p class="description">Move existing Anki flashcards into Freezlit v1.6.0 offline — including basic notes, cloze cards, tags, and embedded images.</p>
+      </div>
+    </section>
+    <article class="wrap guide-article">
+      <h2>What Freezlit imports</h2>
+      <p>The Windows desktop build of Freezlit v1.6.0 includes <code>apkg_import.py</code>, which parses both <code>collection.anki2</code> and <code>collection.anki21</code> SQLite databases inside an Anki package locally on your machine. No file is uploaded to any server.</p>
+      <ul>
+        <li><strong>Basic notes</strong> (front and back text fields)</li>
+        <li><strong>Cloze notes</strong> converted into ordinary front/back cards</li>
+        <li><strong>Tags</strong> preserved on imported cards</li>
+        <li><strong>Embedded images</strong> stored locally inside your Freezlit media directory</li>
+      </ul>
+      <h2>Steps</h2>
+      <ol>
+        <li>In Anki, click the gear icon next to the deck you want to move, choose <strong>Export</strong>, and select <strong>Anki Deck Package (.apkg)</strong>.</li>
+        <li>Open <strong>Freezlit v1.6.0</strong> on Windows 10 or 11.</li>
+        <li>Open the import menu and select your <code>.apkg</code> file.</li>
+        <li>Review the imported deck and optionally export a JSON backup so you can move it to macOS, Android, or the browser app.</li>
+      </ol>
+      <div class="callout"><strong>Current limits:</strong> Freezlit does not implement <code>.apkg</code> export, Anki custom JS/HTML templates, add-ons, sibling burying, or nested/numbered Anki cloze note relationships. For cross-platform text decks, use CSV or TSV import/export.</div>
+      <p><a class="button primary" href="https://github.com/parm2006/freezlit/releases/latest/download/FreezlitSetup.exe">Download Freezlit for Windows</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Freezlit v1.6.0 &middot; MIT licensed.</span>
+      <nav aria-label="Links">
+        <a href="../../">Home</a>
+        <a href="../">Guides</a>
+        <a href="https://github.com/parm2006/freezlit">Source code</a>
+        <a href="https://parm2006.github.io/">All apps &amp; pages</a>
+        <a href="https://parthmohnot.dev/">Parth Mohnot</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
