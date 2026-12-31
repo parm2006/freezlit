@@ -1,13 +1,5 @@
 name: Publish Freezlit website
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "site/**"
-      - "scripts/build-site.mjs"
-      - "scripts/test-site.mjs"
-      - ".github/workflows/publish-web.yml"
   workflow_dispatch:
 permissions:
   contents: read
